@@ -27,6 +27,24 @@
         .video-facade .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 9999px; background: #f97316; box-shadow: 0 10px 30px rgba(0,0,0,0.35); transition: transform 0.15s ease, background 0.15s ease; }
         .video-facade:hover .play-btn { transform: translate(-50%, -50%) scale(1.08); background: #ea580c; }
         .video-facade .play-btn::after { content: ''; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-style: solid; border-width: 13px 0 13px 22px; border-color: transparent transparent transparent #fff; }
+.kza-chat { background:#fff; border:1px solid #e2e8f0; border-radius:0.75rem; padding:1.5rem; }
+  .kza-chat h2 { font-size:1.125rem; font-weight:700; color:#0b1220; margin:0 0 0.25rem; }
+  .kza-chat .kza-sub { color:#64748b; font-size:0.875rem; margin:0 0 1rem; }
+  .kza-chat .kza-log { display:flex; flex-direction:column; gap:0.75rem; max-height:420px; overflow-y:auto; padding:0.25rem; }
+  .kza-chat .kza-msg { max-width:85%; padding:0.65rem 0.9rem; border-radius:0.9rem; font-size:0.95rem; line-height:1.7; white-space:pre-wrap; word-break:break-word; }
+  .kza-chat .kza-user { align-self:flex-start; background:#0b1220; color:#fff; border-bottom-right-radius:0.25rem; }
+  .kza-chat .kza-bot { align-self:flex-end; background:#fff7ed; color:#1e293b; border:1px solid #fed7aa; border-bottom-left-radius:0.25rem; }
+  .kza-chat .kza-error { align-self:flex-end; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+  .kza-chat .kza-typing { align-self:flex-end; color:#64748b; font-size:0.9rem; }
+  .kza-chat .kza-starters { display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.75rem 0; }
+  .kza-chat .kza-starter { border:1px solid #fdba74; color:#9a3412; background:#fff7ed; border-radius:9999px; padding:0.35rem 0.85rem; font-size:0.85rem; cursor:pointer; }
+  .kza-chat .kza-starter:hover { background:#ffedd5; }
+  .kza-chat .kza-form { display:flex; gap:0.5rem; margin-top:0.75rem; }
+  .kza-chat .kza-input { flex:1; border:1px solid #cbd5e1; border-radius:0.65rem; padding:0.7rem 0.9rem; font-size:0.95rem; font-family:inherit; }
+  .kza-chat .kza-input:focus { outline:2px solid #f97316; border-color:#f97316; }
+  .kza-chat .kza-send { background:#f97316; color:#fff; border:0; border-radius:0.65rem; padding:0.7rem 1.4rem; font-weight:700; cursor:pointer; font-family:inherit; }
+  .kza-chat .kza-send:hover:not(:disabled) { background:#ea580c; }
+  .kza-chat .kza-send:disabled { opacity:0.55; cursor:wait; }
         .company-awaed { color: #0f766e; font-weight: 700; }
         .company-card { border: 1px solid var(--company-color, #e2e8f0); border-inline-start: 5px solid var(--company-color, #e2e8f0); }
         .company-accent { color: var(--company-color, #0f172a); }
@@ -701,6 +719,23 @@
                                 </div>`).join('')}
                             </div>
                         </section>` : ''}
+                        ${course.id === 101 ? `
+<section class="kza-chat" dir="rtl" lang="ar" id="kza-chat">
+  <h2>اسأل عن الدرس</h2>
+  <p class="kza-sub">مساعد بيجاوب من محتوى الدرس ده بس — جرّب تسأله عن أي نقطة وقفت معاك.</p>
+  <div class="kza-log" id="kza-log" aria-live="polite"></div>
+  <div class="kza-starters" id="kza-starters">
+    <button type="button" class="kza-starter">إمتى أقفل الكامبين وإمتى أعمل سكيلينج؟</button>
+    <button type="button" class="kza-starter">إيه الفرق بين CBO و ABO في التيستنج؟</button>
+    <button type="button" class="kza-starter">ازاي أحسب البريك إيفن للمنتج؟</button>
+  </div>
+  <form class="kza-form" id="kza-form">
+    <input class="kza-input" id="kza-input" type="text" maxlength="500"
+           placeholder="اكتب سؤالك عن الدرس..." autocomplete="off">
+    <button class="kza-send" id="kza-send" type="submit">اسأل</button>
+  </form>
+</section>
+                        ` : ''}
                         <section>
                             <h2 class="text-lg font-bold text-brand-500 mb-3">${t.intro_label}</h2>
                             <p class="text-brand-700 leading-relaxed">${course.description[currentLang]}</p>
@@ -750,6 +785,7 @@
                 </section>` : ''}
             `;
             document.getElementById('app').innerHTML = html;
+            if (courseId === 101) initKunuzChat(courseId);
         }
 
         // --- COMPONENTS ---
@@ -848,5 +884,71 @@
         // Initial Load
         render();
     </script>
+<script>
+  // ---- Config: paste the deployed Worker URL here ----
+  const KZA_WORKER_URL = 'https://kunuz-academy-chat.hady0mb.workers.dev';
+
+  // Call after the course page HTML is in the DOM (SPA re-renders wipe it).
+  function initKunuzChat(courseId) {
+    const log = document.getElementById('kza-log');
+    const form = document.getElementById('kza-form');
+    const input = document.getElementById('kza-input');
+    const send = document.getElementById('kza-send');
+    const starters = document.getElementById('kza-starters');
+    if (!log || !form || form.dataset.kzaBound) return;
+    form.dataset.kzaBound = '1';
+    const history = []; // [{role:'user'|'model', text}]
+
+    function addMsg(text, cls) {
+      const div = document.createElement('div');
+      div.className = 'kza-msg ' + cls;
+      div.textContent = text; // textContent only — never inject model HTML
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      return div;
+    }
+
+    async function ask(question) {
+      addMsg(question, 'kza-user');
+      starters.style.display = 'none';
+      const typing = addMsg('بيفكر...', 'kza-typing');
+      send.disabled = true;
+      try {
+        const res = await fetch(KZA_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ courseId, question, history }),
+        });
+        const data = await res.json().catch(() => ({}));
+        typing.remove();
+        if (!res.ok || !data.answer) {
+          addMsg(data.error || 'حصلت مشكلة — حاول تاني بعد شوية.', 'kza-error');
+          return;
+        }
+        addMsg(data.answer, 'kza-bot');
+        history.push({ role: 'user', text: question }, { role: 'model', text: data.answer });
+        if (history.length > 12) history.splice(0, history.length - 12);
+      } catch {
+        typing.remove();
+        addMsg('مش قادر أوصل للمساعد دلوقتي — اتأكد من النت وحاول تاني.', 'kza-error');
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      ask(q);
+    });
+    starters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.kza-starter');
+      if (btn) ask(btn.textContent.trim());
+    });
+  }
+</script>
 </body>
 </html>
