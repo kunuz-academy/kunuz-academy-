@@ -688,7 +688,7 @@
                                 <div>
                                     ${course.videos.length > 1 ? `<span class="block text-sm font-semibold text-brand-800 mb-2">${t.lesson_label} ${i + 1}</span>` : ''}
                                     <div class="video-embed">
-                                        <iframe src="https://www.youtube-nocookie.com/embed/${video.id}" title="${video.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                        <iframe src="https://www.youtube.com/embed/${video.id}" title="${video.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                                     </div>
                                     <p class="mt-3 font-semibold text-brand-500">${video.title}</p>
                                     <p class="text-sm text-brand-700 mt-1">${video.channel ? video.channel + ' · ' : ''}<a href="https://www.youtube.com/watch?v=${video.id}" target="_blank" rel="noopener" class="text-brand-800 hover:underline">${t.watch_on_youtube}</a></p>
