@@ -22,6 +22,11 @@
         .company-kunuz { color: #f97316; font-weight: 700; }
         .video-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0b1220; border-radius: 0.75rem; overflow: hidden; }
         .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .video-facade { cursor: pointer; }
+        .video-facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .video-facade .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 9999px; background: #f97316; box-shadow: 0 10px 30px rgba(0,0,0,0.35); transition: transform 0.15s ease, background 0.15s ease; }
+        .video-facade:hover .play-btn { transform: translate(-50%, -50%) scale(1.08); background: #ea580c; }
+        .video-facade .play-btn::after { content: ''; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-style: solid; border-width: 13px 0 13px 22px; border-color: transparent transparent transparent #fff; }
         .company-awaed { color: #0f766e; font-weight: 700; }
         .company-card { border: 1px solid var(--company-color, #e2e8f0); border-inline-start: 5px solid var(--company-color, #e2e8f0); }
         .company-accent { color: var(--company-color, #0f172a); }
@@ -687,8 +692,9 @@
                                 ${course.videos.map((video, i) => `
                                 <div>
                                     ${course.videos.length > 1 ? `<span class="block text-sm font-semibold text-brand-800 mb-2">${t.lesson_label} ${i + 1}</span>` : ''}
-                                    <div class="video-embed">
-                                        <iframe src="https://www.youtube.com/embed/${video.id}" title="${video.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                    <div class="video-embed video-facade" data-video-id="${video.id}" data-video-title="${video.title}" role="button" tabindex="0" aria-label="${t.watch_lesson}: ${video.title}">
+                                        <img src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg" alt="${video.title}" loading="lazy">
+                                        <span class="play-btn"></span>
                                     </div>
                                     <p class="mt-3 font-semibold text-brand-500">${video.title}</p>
                                     <p class="text-sm text-brand-700 mt-1">${video.channel ? video.channel + ' · ' : ''}<a href="https://www.youtube.com/watch?v=${video.id}" target="_blank" rel="noopener" class="text-brand-800 hover:underline">${t.watch_on_youtube}</a></p>
@@ -793,6 +799,22 @@
                 link.setAttribute('target', '_blank');
                 link.setAttribute('rel', 'noopener');
             }
+        });
+
+        // Clean video facade: load the YouTube player only on click.
+        document.addEventListener('click', event => {
+            const facade = event.target.closest('.video-facade');
+            if (!facade) return;
+            const id = facade.dataset.videoId;
+            if (!/^[A-Za-z0-9_-]{6,}$/.test(id)) return;
+            const iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+            iframe.title = facade.dataset.videoTitle || '';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.allowFullscreen = true;
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            facade.replaceChildren(iframe);
+            facade.classList.remove('video-facade');
         });
 
         // Global search remains available across every route.
