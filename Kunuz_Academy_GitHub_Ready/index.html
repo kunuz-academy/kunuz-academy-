@@ -45,6 +45,12 @@
   .kza-chat .kza-send { background:#f97316; color:#fff; border:0; border-radius:0.65rem; padding:0.7rem 1.4rem; font-weight:700; cursor:pointer; font-family:inherit; }
   .kza-chat .kza-send:hover:not(:disabled) { background:#ea580c; }
   .kza-chat .kza-send:disabled { opacity:0.55; cursor:wait; }
+  .kza-chat .kza-extras { align-self:flex-end; display:flex; flex-direction:column; gap:0.5rem; max-width:85%; }
+  .kza-chat .kza-ts-link { align-self:flex-start; color:#9a3412; font-size:0.85rem; font-weight:600; text-decoration:none; }
+  .kza-chat .kza-ts-link:hover { text-decoration:underline; }
+  .kza-chat .kza-followups { display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .kza-chat .kza-followup { border:1px solid #fdba74; color:#9a3412; background:#fff7ed; border-radius:9999px; padding:0.35rem 0.85rem; font-size:0.85rem; cursor:pointer; font-family:inherit; }
+  .kza-chat .kza-followup:hover { background:#ffedd5; }
         .company-awaed { color: #0f766e; font-weight: 700; }
         .company-card { border: 1px solid var(--company-color, #e2e8f0); border-inline-start: 5px solid var(--company-color, #e2e8f0); }
         .company-accent { color: var(--company-color, #0f172a); }
@@ -908,6 +914,48 @@
       return div;
     }
 
+function formatTs(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const h = Math.floor(s / 3600);
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const sec = String(s % 60).padStart(2, '0');
+      return h > 0 ? h + ':' + m + ':' + sec : m + ':' + sec;
+    }
+
+    // Timestamp link + follow-up question chips under a bot answer.
+    function addExtras(data) {
+      const hasTs = Number.isFinite(data.timestampSeconds) && data.videoId;
+      const followups = Array.isArray(data.followups) ? data.followups.filter(Boolean) : [];
+      if (!hasTs && !followups.length) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'kza-extras';
+      if (hasTs) {
+        const a = document.createElement('a');
+        a.className = 'kza-ts-link';
+        a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(data.videoId) +
+                 '&t=' + Math.floor(data.timestampSeconds) + 's';
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'شوف الشرح عند الدقيقة ' + formatTs(data.timestampSeconds);
+        wrap.appendChild(a);
+      }
+      if (followups.length) {
+        const row = document.createElement('div');
+        row.className = 'kza-followups';
+        for (const q of followups) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'kza-followup';
+          btn.textContent = q;
+          btn.addEventListener('click', () => ask(q));
+          row.appendChild(btn);
+        }
+        wrap.appendChild(row);
+      }
+      log.appendChild(wrap);
+      log.scrollTop = log.scrollHeight;
+    }
+
     async function ask(question) {
       addMsg(question, 'kza-user');
       starters.style.display = 'none';
@@ -926,6 +974,7 @@
           return;
         }
         addMsg(data.answer, 'kza-bot');
+        addExtras(data);
         history.push({ role: 'user', text: question }, { role: 'model', text: data.answer });
         if (history.length > 12) history.splice(0, history.length - 12);
       } catch {
