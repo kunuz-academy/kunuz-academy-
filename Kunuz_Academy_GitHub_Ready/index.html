@@ -98,7 +98,135 @@
         .search-results[hidden] { display: none; }
         @media (max-width: 640px) { .search-field { width: 100%; } }
 
+        /* --- Academy upgrade: toolbar, progress, roadmap, glossary, notes, certificate --- */
+        .kza-toolbar { display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; margin:0 0 1.5rem; }
+        .kza-btn { background:#f97316; color:#fff; border:0; border-radius:0.65rem; padding:0.6rem 1.2rem; font-weight:700; cursor:pointer; font-family:inherit; font-size:0.92rem; }
+        .kza-btn:hover { background:#ea580c; }
+        .kza-btn-ghost { background:#fff; color:#9a3412; border:1px solid #fdba74; }
+        .kza-btn-ghost:hover { background:#fff7ed; }
+        .kza-btn-done { background:#16a34a; }
+        .kza-btn-done:hover { background:#15803d; }
+        .kza-best { color:#9a3412; background:#fff7ed; border:1px solid #fed7aa; border-radius:9999px; padding:0.3rem 0.8rem; font-size:0.85rem; font-weight:700; }
+        .kza-progress { margin-top:0.6rem; }
+        .kza-progress-track { height:0.55rem; background:#e2e8f0; border-radius:9999px; overflow:hidden; }
+        .kza-progress-fill { height:100%; background:#f97316; border-radius:9999px; transition:width 0.3s ease; }
+        .kza-progress-label { font-size:0.78rem; color:#64748b; margin-top:0.3rem; font-weight:600; }
+        .kza-road-step .kza-progress-label { white-space:nowrap; }
+        .kza-done-badge { display:inline-block; background:#dcfce7; color:#166534; border-radius:9999px; padding:0.1rem 0.6rem; font-size:0.75rem; font-weight:800; margin-inline-start:0.4rem; vertical-align:middle; }
+        .kza-group-title { font-weight:800; color:#9a3412; margin:1rem 0 0.25rem; font-size:0.95rem; }
+        .kza-group-title:first-of-type { margin-top:0.25rem; }
+        .kza-roadmap { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.75rem; }
+        .kza-road-step { background:#fff; border:1px solid #e2e8f0; border-radius:0.75rem; padding:1rem; position:relative; }
+        .kza-road-step .kza-road-num { width:2rem; height:2rem; border-radius:9999px; background:#e2e8f0; color:#475569; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:0.5rem; }
+        .kza-road-step.kza-road-active { border-color:#f97316; box-shadow:0 8px 20px -10px rgba(249,115,22,0.45); }
+        .kza-road-step.kza-road-active .kza-road-num { background:#f97316; color:#fff; }
+        .kza-road-step.kza-road-next .kza-road-num { background:#0b1220; color:#fff; }
+        .kza-road-step h3 { font-weight:700; color:#0b1220; font-size:0.92rem; line-height:1.5; margin:0 0 0.35rem; }
+        .kza-road-status { font-size:0.75rem; font-weight:700; color:#9a3412; }
+        .kza-road-soon { opacity:0.65; }
+        .kza-glossary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:0.9rem; }
+        .kza-term { background:#fff; border:1px solid #e2e8f0; border-radius:0.75rem; padding:1.1rem; }
+        .kza-term h3 { margin:0; color:#0b1220; font-size:1rem; font-weight:800; }
+        .kza-term .kza-term-ar { color:#ea580c; font-weight:700; font-size:0.9rem; margin:0.15rem 0 0.5rem; }
+        .kza-term p { color:#475569; line-height:1.75; font-size:0.92rem; margin:0 0 0.5rem; }
+        .kza-term .kza-term-ex { background:#fff7ed; border:1px solid #fed7aa; border-radius:0.55rem; padding:0.45rem 0.7rem; font-size:0.85rem; color:#7c2d12; margin:0; }
+        .kza-search-box { display:flex; gap:0.5rem; flex-wrap:wrap; }
+        .kza-search-box input { flex:1; min-width:0; border:1px solid #cbd5e1; border-radius:0.65rem; padding:0.7rem 0.9rem; font-size:0.95rem; font-family:inherit; background:#fff; color:#0b1220; }
+        .kza-search-box input:focus { outline:2px solid #f97316; border-color:#f97316; }
+        .kza-ts-results { display:flex; flex-direction:column; gap:0.6rem; margin-top:1rem; }
+        .kza-ts-result { display:block; background:#f8fafc; border:1px solid #e2e8f0; border-radius:0.65rem; padding:0.75rem 0.95rem; text-decoration:none; }
+        .kza-ts-result:hover { border-color:#fdba74; background:#fff7ed; }
+        .kza-ts-result strong { color:#0b1220; }
+        .kza-ts-result .kza-ts-snippet { display:block; color:#475569; font-size:0.9rem; line-height:1.7; margin-top:0.25rem; }
+        .kza-notes textarea { width:100%; min-height:110px; border:1px solid #cbd5e1; border-radius:0.65rem; padding:0.75rem 0.9rem; font-family:inherit; font-size:0.95rem; line-height:1.8; background:#fff; color:#0b1220; box-sizing:border-box; }
+        .kza-notes textarea:focus { outline:2px solid #f97316; border-color:#f97316; }
+        .kza-save-state { color:#64748b; font-size:0.82rem; margin-top:0.4rem; min-height:1.1em; }
+        .kza-cert { background:linear-gradient(135deg,#0b1220 0%,#1e3a8a 100%); border-radius:1rem; padding:1.75rem; color:#fff; }
+        .kza-cert h2 { color:#fff; margin:0 0 0.5rem; font-size:1.3rem; font-weight:800; }
+        .kza-cert p { color:#cbd5e1; line-height:1.8; margin:0 0 1rem; }
+        .kza-cert .kza-search-box input { border:0; }
+        .kza-cert canvas { max-width:100%; height:auto; border-radius:0.6rem; margin-top:1rem; display:none; }
+        .kza-cert canvas.kza-cert-shown { display:block; }
+        .kza-cert-actions { display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.9rem; }
+        .kza-admin-table-wrap { overflow-x:auto; }
+        .kza-admin-table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+        .kza-admin-table th, .kza-admin-table td { border:1px solid #e2e8f0; padding:0.55rem 0.8rem; text-align:start; word-break:break-word; }
+        .kza-admin-table th { background:#fff7ed; color:#9a3412; }
+        .kza-chat .kza-quizmode[hidden] { display:none; }
+        .kza-chat .kza-quizmode { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin:0.75rem 0 0; }
+        .kza-chat .kza-quizmode-note { color:#9a3412; font-weight:700; font-size:0.9rem; }
+        .kza-chat .kza-speak { display:inline-flex; align-items:center; gap:0.3rem; border:1px solid #fdba74; color:#9a3412; background:#fff; border-radius:9999px; padding:0.25rem 0.7rem; font-size:0.82rem; font-weight:700; cursor:pointer; font-family:inherit; }
+        .kza-chat .kza-speak:hover { background:#fff7ed; }
+        .kza-chat .kza-speak.kza-speaking { background:#f97316; color:#fff; border-color:#f97316; }
+        .kza-chat .kza-course-chip { display:inline-block; background:#0b1220; color:#fff; border-radius:9999px; padding:0.35rem 0.9rem; font-size:0.85rem; font-weight:700; text-decoration:none; }
+        .kza-chat .kza-course-chip:hover { background:#1e293b; }
+        .kza-print-sheet { display:none; }
+        /* --- Dark mode (navy/orange identity kept) --- */
+        html.kza-dark body { background:#0b1220; color:#e2e8f0; }
+        html.kza-dark header, html.kza-dark footer { background:#0f1a2e; border-color:#1e293b; }
+        html.kza-dark .bg-white { background-color:#111c30; }
+        html.kza-dark .bg-brand-50, html.kza-dark .bg-slate-50 { background-color:#0f1a2e; }
+        html.kza-dark .bg-brand-100 { background-color:#1e293b; }
+        html.kza-dark .text-brand-500, html.kza-dark .text-brand-600 { color:#f1f5f9; }
+        html.kza-dark .text-brand-700 { color:#cbd5e1; }
+        html.kza-dark .border-brand-100, html.kza-dark .border-slate-100, html.kza-dark .border-slate-200 { border-color:#1e293b; }
+        html.kza-dark .search-results a:hover { background:#1e293b; }
+        html.kza-dark #global-search { background:#0b1220; color:#f1f5f9; border-color:#334155; }
+        html.kza-dark .kza-card, html.kza-dark .kza-chat, html.kza-dark .kza-term, html.kza-dark .kza-road-step, html.kza-dark .kza-nav-link { background:#111c30; border-color:#1e293b; }
+        html.kza-dark .kza-card h2, html.kza-dark .kza-chat h2, html.kza-dark .kza-ch-title, html.kza-dark .kza-sum-item summary, html.kza-dark .kza-q-text, html.kza-dark .kza-score, html.kza-dark .kza-nav-link strong, html.kza-dark .kza-term h3, html.kza-dark .kza-road-step h3, html.kza-dark .kza-ts-result strong { color:#f1f5f9; }
+        html.kza-dark .kza-overview, html.kza-dark .kza-sum-item p, html.kza-dark .kza-explain, html.kza-dark .kza-term p, html.kza-dark .kza-ts-result .kza-ts-snippet { color:#cbd5e1; }
+        html.kza-dark .kza-outcomes li, html.kza-dark .kza-chat .kza-bot, html.kza-dark .kza-term .kza-term-ex { background:#1c1508; border-color:#7c2d12; color:#fed7aa; }
+        html.kza-dark .kza-chapters li, html.kza-dark .kza-sum-item { border-color:#1e293b; }
+        html.kza-dark .kza-opt { background:#0f1a2e; border-color:#334155; color:#e2e8f0; }
+        html.kza-dark .kza-opt:hover:not(:disabled) { background:#1c1508; }
+        html.kza-dark .kza-opt.kza-right { background:#052e16; color:#86efac; }
+        html.kza-dark .kza-opt.kza-wrong { background:#450a0a; color:#fca5a5; }
+        html.kza-dark .kza-explain { background:#0f1a2e; }
+        html.kza-dark .kza-chat .kza-user { background:#f97316; }
+        html.kza-dark .kza-chat .kza-input, html.kza-dark .kza-search-box input, html.kza-dark .kza-notes textarea { background:#0b1220; color:#f1f5f9; border-color:#334155; }
+        html.kza-dark .kza-chat .kza-starter, html.kza-dark .kza-chat .kza-followup, html.kza-dark .kza-chat .kza-speak { background:#1c1508; color:#fdba74; border-color:#7c2d12; }
+        html.kza-dark .kza-btn-ghost { background:#111c30; color:#fdba74; }
+        html.kza-dark .kza-ts-result { background:#0f1a2e; border-color:#1e293b; }
+        html.kza-dark .kza-progress-track { background:#1e293b; }
+        html.kza-dark .kza-admin-table th { background:#1c1508; }
+        html.kza-dark .kza-admin-table th, html.kza-dark .kza-admin-table td { border-color:#1e293b; }
+        html.kza-dark .company-card { background:#111c30; }
+        html.kza-dark #theme-toggle, html.kza-dark #lang-toggle { background:#1e293b; color:#f1f5f9; border-color:#334155; }
+        html.kza-dark #theme-toggle:hover, html.kza-dark #lang-toggle:hover { background:#334155; color:#ffffff; }
+        html.kza-dark .kza-logo { background:#f8fafc; border-radius:0.65rem; padding:0.3rem 0.6rem; box-sizing:border-box; }
+        /* --- Mobile polish (360px) --- */
+        @media (max-width: 640px) {
+            header nav { flex-wrap:wrap; height:auto; min-height:4rem; padding-top:0.5rem; padding-bottom:0.5rem; row-gap:0.5rem; }
+            header .search-field { order:3; flex-basis:100%; max-width:none; }
+            .kza-card, .kza-chat { padding:1rem; }
+            .kza-chat .kza-msg, .kza-chat .kza-extras { max-width:94%; }
+            .kza-chat .kza-input { min-width:0; }
+            .kza-chat .kza-send { padding:0.7rem 1rem; }
+            .kza-chapter { gap:0.5rem; }
+            .kza-ch-title { font-size:0.9rem; }
+            .kza-nav { flex-direction:column; }
+            .kza-nav-link { max-width:none; }
+            .kza-roadmap { grid-template-columns:repeat(2,1fr); }
+            .kza-glossary-grid { grid-template-columns:1fr; }
+            .kza-cert { padding:1.1rem; }
+            .kza-toolbar .kza-btn { flex:1; }
+        }
+        /* --- Print: downloadable summary + certificate fallback --- */
+        @media print {
+            header, footer { display:none !important; }
+            body { background:#fff !important; }
+            #app { padding:0 !important; max-width:none !important; }
+            #app > *:not(.kza-print-sheet) { display:none !important; }
+            .kza-print-sheet { display:none; color:#0b1220; font-family:'Tajawal',sans-serif; }
+            body:not(.print-cert) .kza-print-sheet.kza-print-summary-sheet { display:block; }
+            body.print-cert .kza-print-sheet.kza-print-cert-sheet { display:block; text-align:center; border:4px solid #f97316; border-radius:1rem; padding:3rem 2rem; }
+            .kza-print-sheet h1 { font-size:1.6rem; font-weight:800; margin:0 0 0.5rem; }
+            .kza-print-sheet h2 { font-size:1.15rem; font-weight:800; color:#9a3412; margin:1.4rem 0 0.5rem; }
+            .kza-print-sheet p, .kza-print-sheet li { line-height:1.9; font-size:0.98rem; }
+            .kza-print-sheet ul, .kza-print-sheet ol { margin:0; padding-inline-start:1.4rem; }
+        }
     </style>
+<script>try{if(localStorage.getItem('kza-theme')==='dark')document.documentElement.classList.add('kza-dark');}catch(e){}</script>
 </head>
 <body class="bg-brand-50 text-brand-600 min-h-screen flex flex-col">
 
@@ -107,7 +235,7 @@
         <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
             <a href="#/" class="text-xl font-extrabold tracking-tight text-brand-500 cursor-pointer">
                
-<img
+<img class="kza-logo"
   src="./kunuz-academy-logo.png"
   alt="Kunuz Academy"
   style="height: 48px; width: auto; object-fit: contain;"
@@ -121,6 +249,8 @@
                     <div id="search-results" class="search-results bg-white rounded-xl border border-slate-200 z-[70]" hidden></div>
                 </div>
                 <a href="#/" class="hidden sm:block text-sm font-medium text-brand-600 hover:text-brand-800 transition-smooth" data-i18n="nav_home">Home</a>
+                <a href="#/glossary" class="text-sm font-medium text-brand-600 hover:text-brand-800 transition-smooth" data-i18n="nav_glossary">قاموس المصطلحات</a>
+                <button id="theme-toggle" class="text-sm font-semibold text-brand-500 border border-brand-100 px-3 py-1.5 rounded-md hover:bg-brand-50 transition-smooth">ليلي</button>
                 <button id="lang-toggle" class="text-sm font-semibold text-brand-500 border border-brand-100 px-3 py-1.5 rounded-md hover:bg-brand-50 transition-smooth">
                     العربية
                 </button>
@@ -145,6 +275,7 @@
             en: {
                 dir: "ltr",
                 nav_home: "Home",
+                nav_glossary: "Glossary",
                 footer_rights: "© 2023 Kunuz Academy. All rights reserved.",
                 footer_sub: "An educational initiative by Kunuz.",
                 hero_badge: "KUNUZ ACADEMY",
@@ -183,6 +314,7 @@
             ar: {
                 dir: "rtl",
                 nav_home: "الرئيسية",
+                nav_glossary: "قاموس المصطلحات",
                 footer_rights: "© 2023 أكاديمية كنوز. جميع الحقوق محفوظة.",
                 footer_sub: "مبادرة تعليمية من كنوز.",
                 hero_badge: "أكاديمية كنوز",
@@ -562,13 +694,19 @@
             });
             const langToggle = document.getElementById('lang-toggle');
             if (langToggle) langToggle.textContent = currentLang === 'en' ? 'العربية' : 'English';
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) themeToggle.textContent = document.documentElement.classList.contains('kza-dark') ? 'نهاري' : 'ليلي';
 
             const hash = window.location.hash || '#/';
             const parts = hash.split('/'); // e.g., #, level, 1
             
             app.innerHTML = ''; // Clear
 
-            if (parts[1] === 'company' && parts[2]) {
+            if (parts[1] === 'glossary') {
+                renderGlossaryPage();
+            } else if (parts[1] === 'admin-stats') {
+                renderAdminStatsPage();
+            } else if (parts[1] === 'company' && parts[2]) {
                 renderCompanyPage(parts[2]);
             } else if (parts[1] === 'level' && parts[2]) {
                 renderLevelPage(parseInt(parts[2]));
@@ -578,7 +716,7 @@
                 renderHomePage();
             }
             updateSearchResults();
-            window.scrollTo(0, 0);
+            if (!hash.includes('?t=')) window.scrollTo(0, 0);
         }
 
         // --- VIEWS ---
@@ -598,6 +736,10 @@
                     <a href="#/level/1" class="inline-block mt-7 text-sm md:text-base font-extrabold text-white rounded-xl px-7 py-3 transition-smooth" style="background:#f97316;">${t.hero_cta}</a>
                 </section>
 
+                ${certEligible() ? '<section class="py-12 border-t border-brand-100">' + certHtml() + '</section>' : ''}
+                ${transcriptSearchHtml()}
+                ${roadmapHtml()}
+                ${glossaryCtaHtml()}
                 <!-- Recently Added -->
                 ${publishedCourses.length > 0 ? `
                     <section class="py-12">
@@ -626,12 +768,13 @@
                             <a href="#/level/${level.id}" 
                                class="block p-5 bg-white border border-brand-100 rounded-xl transition-smooth card-hover cursor-pointer">
                                 <span class="text-sm font-semibold text-brand-700">${t.level_label} ${level.id}</span>
-                                <h3 class="mt-1 font-bold text-brand-500 text-sm leading-snug h-10 overflow-hidden">
+                                <h3 class="mt-1 font-bold text-brand-500 text-sm leading-snug" style="min-height:2.5rem">
                                     ${level.status === 'coming_soon' ? t.upcoming : (level.title[currentLang] || '')}
                                 </h3>
                                 <div class="mt-2 text-[10px] font-semibold inline-block">
                                     ${renderStatusBadge(level.status)}
                                 </div>
+                                ${progressBarHtml(level.id)}
                             </a>
                         `).join('')}
                     </div>
@@ -726,6 +869,9 @@
                         ${renderStatusBadge(level.status)}
                     </div>
                 </div>
+                ${levelCourses.length ? '<section class="mb-10 bg-white p-6 rounded-xl border border-brand-100" dir="rtl" lang="ar"><h2 class="text-lg font-bold text-brand-500 mb-2">تقدمك في المستوى</h2>' + progressBarHtml(level.id) + '</section>' : ''}
+                ${level.id === 1 && certEligible() ? '<section class="mb-10">' + certHtml() + '</section>' : ''}
+                ${level.id === 1 && !certEligible() ? '<section class="mb-10 kza-card" dir="rtl" lang="ar"><h2>شهادة المستوى الأول</h2><p class="kza-sub" style="margin:0">خلّص الدروس الأربعة (101–104) وهات 3 من 5 على الأقل في اختبار كل درس، وشهادتك هتظهر هنا جاهزة للتحميل.</p></section>' : ''}
                 ${contentHtml}
             `;
             document.getElementById('app').innerHTML = html;
@@ -782,10 +928,423 @@
                     { q: "قبل ما تصرف على أي منتج، البريك إيفن بيحسبلك إيه؟",
                       options: ["أقصى CPA وأدنى ROAS تقدر تتحملهم", "أفضل وقت للنشر في اليوم", "عدد المنافسين في السوق"],
                       correct: 0, explain: "البريك إيفن بيحسب أقصى CPA وأدنى ROAS لكل منتج بعد التكلفة والشحن والتغليف والمرتجعات، وقراراتك بتتقارن بيه." }
-                ]
+                ],
+                starters: ["إمتى أقفل الكامبين وإمتى أعمل سكيلينج؟", "إيه الفرق بين CBO و ABO في التيستنج؟", "ازاي أحسب البريك إيفن للمنتج؟"]
+            },
+            102: {
+                arTitle: "الجمهور والاستهداف",
+                arDesc: "درسان بيكملوا بعض: الأول مدخل سريع لبناء البيرسونا وفهم مين العميل اللي بتخاطبه، والتاني تطبيق عملي على فيسبوك لبناء الجمهور المخصص (Custom) والجمهور المشابه (Lookalike) من بياناتك الحقيقية.",
+                outcomes: [
+                    "قائمة فحص لعوامل البيرسونا: سلوكية مش بس ديموغرافيا",
+                    "بياناتك أصل تسويقي: كل زائر ومشتري فرصة لو اتجمع في جمهور",
+                    "الترتيب مهم: الجمهور المخصص الأول، وبعده المشابه",
+                    "180 يوم هي الحد الأقصى لجماهير أحداث الموقع",
+                    "نسبة التشابه قرار حجم مقابل دقة: 1% الأقرب والأضيق",
+                    "بيكسل منفصل لكل دولة أو نيتش لو شغال في أكتر من سوق"
+                ],
+                overview: "الدرس جزأين: الأول فيديو قصير (50 ثانية) عن عوامل بناء البيرسونا والهدف الحقيقي منها، والتاني شرح عملي خطوة بخطوة على فيسبوك: إزاي تحوّل اللي اتفاعلوا مع بيزنسك فعلًا لجماهير مخصصة تستهدفها تاني، وإزاي تطلب من فيسبوك ناس شبههم. الفكرة الجامعة: الاستهداف القوي بيبدأ من فهم جمهورك الحقيقي وبياناتك، مش من تخمين اهتمامات. ملحوظة: عنوان الدرس الأول بيعد بـ10 أسئلة، لكن الفيديو نفسه قائمة عوامل سريعة — اتعامل معاه كمدخل، مش كدرس كامل.",
+                chapters: [
+                    { group: "الدرس الأول — بناء البيرسونا", videoId: "3wPAN5I3ngE", title: "بناء البيرسونا: الفكرة", start: 0, desc: "مدخل سريع لفكرة البيرسونا: مين العميل اللي بتخاطبه، وإيه العوامل اللي ترسم صورته قبل ما تكتب أي رسالة إعلانية." },
+                    { group: "الدرس الأول — بناء البيرسونا", videoId: "3wPAN5I3ngE", title: "عوامل البيرسونا", start: 15, desc: "الصورة الكاملة بتتبني من عوامل مع بعض: العمر، الوظيفة، الموقع، القدرة الشرائية، مشتريات واشتراكات سابقة، أسئلة متكررة، نتائج حملات سابقة، محتوى تفاعلوا معاه، والمنصات اللي بيقضوا وقتهم عليها." },
+                    { group: "الدرس الأول — بناء البيرسونا", videoId: "3wPAN5I3ngE", title: "الهدف: فهم حقيقي مش ورقة جميلة", start: 37, desc: "الغاية مش ورقة بيرسونا شكلها حلو، الغاية فهم فعلي لمين بتخاطب وإزاي — لأن ده اللي بيوجّه الرسالة والكريتيف واختيار المنصة." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "مقدمة: ليه الجمهور المخصص والمشابه كنز", start: 0, desc: "أغلب المعلنين إما مش عارفين الجمهور المخصص والمشابه أو متجاهلينهم، مع إنهم من أقوى أدوات الحملات لأنهم مبنيين على ناس حقيقية عدّت على بيزنسك." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "شرط البيانات: بيكسل وموقع وصفحة شغالين", start: 38, desc: "لازم أصل بيجمع داتا من فترة — بيكسل على موقع أو صفحة نشطة — وبيفضّل فترة طويلة (بيقترح ما تقلش عن ست شهور) عشان الجمهور يكون حجمه محترم. البيكسل هو اللي بيجمع كل ده، وعشان كده أهم حاجة في إعلانات فيسبوك وإنستجرام." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "الفرق بين المخصص والمشابه", start: 170, desc: "المخصص: تجميع الناس اللي دخلوا عندك فعلًا في مجموعات حسب تصرفهم. المشابه: تدي فيسبوك مجموعة من دول وتقوله هات ناس شبههم — شبه اللي اشتروا أو كلموك أو زاروا الموقع." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "قبل ما تبدأ: من Audiences والمخصص الأول", start: 230, desc: "لازم حساب إعلاني شغال بالبيكسل والموقع والصفحة، والدخول من قسم Audiences. المخصص بييجي الأول دايمًا لأنه الأساس اللي المشابه بيتبني عليه. مصادره كتير: موقع، صفحة، إنستجرام، فيديو (شاف 50% أو 100%)، وغيرها حسب خدمتك." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "إنشاء جمهور مخصص: المشترين (180 يوم)", start: 477, desc: "من مصدر الموقع والبيكسل بتختار حدث الشراء ومدة آخر 180 يوم — الحد الأقصى، أكتر من كده مش هيتقبل — وبتسمي الجمهور اسم واضح ومحدد عشان ما يتلخبطش مع غيره." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "إنشاء جمهور مخصص: زوار الموقع", start: 579, desc: "بنفس الطريقة جمهور تاني لكل اللي زاروا الموقع في آخر 180 يوم، باسم مميز. كده عندك جمهورين تقدر تستهدفهم مباشرة في الحملات." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "إنشاء جمهور مشابه من جمهورك", start: 719, desc: "من كل جمهور مخصص بتطلب مشابه ليه — للمشترين ولزوار الموقع — ففيسبوك يوسّع دايرتك لناس جداد بنفس ملامح جمهورك بدل ما تلف على نفس الفئة." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "اختيار الدولة وبيكسل لكل دولة", start: 813, desc: "المشابه بيتبني لدولة محددة بتختارها حسب سوقك. ونصيحته العملية: بيكسل منفصل لكل دولة أو نيتش بدل بيكسل واحد لكل حاجة، عشان الاستهداف والريتارجتنج يبقوا أنضف." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "نسبة التشابه من 1% لـ10%", start: 862, desc: "فيسبوك بيديك من 1% لـ10%. الـ1% الأقرب لجمهورك الأصلي لكنه الأضيق والأصعب في الحجم؛ هو بيوصي غالبًا بمدى 3–5% (واختار 4% في المثال) حسب قِدم البيكسل وحجم البيانات." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "استخدام الجماهير في حملة مبيعات", start: 1001, desc: "في حملة مبيعات على الموقع بتختار البيكسل، وبعدين من الجماهير اللي عملتها بتختار مين تستهدف: اللي اشتروا قبل كده بمنتج تاني، أو زوار الموقع، أو المشابهين ليهم." },
+                    { group: "الدرس الثاني — الجمهور المخصص والمشابه عمليًا", videoId: "wDBnB3Pd-8I", title: "الخلاصة", start: 1169, desc: "دي الطريقة الصح لاستهداف اللي تفاعلوا مع بيزنسك أو جابوا منه حاجة، أو جلب جمهور شبههم — والاختيار بينهم حسب خدمتك ومنتجك." }
+                ],
+                quiz: [
+                    { q: "إيه الفرق الأساسي بين الجمهور المخصص والجمهور المشابه؟",
+                      options: ["المخصص ناس اتفاعلت مع بيزنسك فعلًا، والمشابه ناس جداد شبههم", "المخصص للفيسبوك والمشابه لإنستجرام بس", "المشابه بيتبني الأول والمخصص بيطلع منه"],
+                      correct: 0, explain: "المخصص تجميع لناس عدّت على بيزنسك فعلًا حسب تصرفهم، والمشابه إن فيسبوك يجيب ناس جداد بنفس ملامحهم." },
+                    { q: "أقصى مدة تقدر تجمع بيها جمهور مخصص من أحداث الموقع كام؟",
+                      options: ["30 يوم", "180 يوم", "سنة كاملة"],
+                      correct: 1, explain: "180 يوم هي الحد الأقصى لجماهير أحداث الموقع، فخطط لتجديد جمهورك باستمرار." },
+                    { q: "نسبة تشابه 1% في الجمهور المشابه معناها إيه؟",
+                      options: ["الأقرب لجمهورك الأصلي لكنه الأضيق في الحجم", "الأوسع والأبعد عن جمهورك", "نسبة خصم على تكلفة الإعلان"],
+                      correct: 0, explain: "1% الأقرب والأضيق، والدرس بيوصي غالبًا بمدى 3–5% حسب حجم بياناتك — قرار حجم مقابل دقة." },
+                    { q: "ليه الدرس بيوصي ببيكسل منفصل لكل دولة أو نيتش؟",
+                      options: ["عشان الفيسبوك بيفرض ده إجباريًا", "عشان الاستهداف والريتارجتنج يبقوا أنضف والنتائج أوضح", "عشان تقلل تكلفة الإعلانات للنص"],
+                      correct: 1, explain: "فصل البيكسل لكل سوق بيمنع خلط الإشارات، فالجماهير والريتارجتنج يبقوا أنضف." },
+                    { q: "إيه الهدف الحقيقي من بناء البيرسونا حسب الدرس الأول؟",
+                      options: ["ورقة مرتبة شكلها حلو تتحط في العرض التقديمي", "فهم فعلي لمين بتخاطب وإزاي، يوجه الرسالة والكريتيف والمنصة", "تحديد ميزانية الحملة اليومية"],
+                      correct: 1, explain: "البيرسونا وسيلة مش غاية: قيمتها في قرارات المخاطبة اللي بتطلع منها." }
+                ],
+                starters: ["إيه الفرق بين الجمهور المخصص والمشابه؟", "أختار نسبة تشابه كام في الـ Lookalike؟", "إزاي أبني بيرسونا لعميل منتج معين؟"]
+            },
+            103: {
+                arTitle: "المقاييس والمؤشرات",
+                arDesc: "دليل مصطلحات الميديا باينج للمبتدئ تمامًا بالعربي المبسط: هيكل الكامبين، أهداف الإعلان، استراتيجيات المزايدة، ومقاييس النتائج — لغة مشتركة بين فيسبوك وتيك توك وسناب شات وجوجل.",
+                outcomes: [
+                    "خريطة مصطلحات كاملة في أربع مجموعات: هيكل، هدف، مزايدة، نتائج",
+                    "الفرق بين Cost Cap وBid Cap: متوسط مستهدف مقابل سقف لا يُتجاوز",
+                    "الفرق بين ROAS وROI — ومتخليش رقم ROAS كبير يخدعك",
+                    "الفرق بين Reach وImpressions وFrequency وإمتى الفريكونسي خطر",
+                    "أي Cost Per حسابه واحد، وCPM هو الاستثناء المضروب في 1000",
+                    "Conversion Rate ملوش معنى من غير أساسه: اسأل دايمًا محسوب على إيه؟"
+                ],
+                overview: "دليل مصطلحات للمبتدئ تمامًا بيشرح بالعربي المبسط أغلب مصطلحات الميديا باينج اللي هتقابلك في أي منصة، لأن المسميات قريبة بين المنصات. متقسم أربع أجزاء: هيكل الكامبين، هدف الإعلان، استراتيجية المزايدة (Bid Strategy)، والنتائج والمقاييس — وده أطول وأهم جزء، وفيه حسابات وأمثلة رقمية بسيطة. الأرقام في الفيديو توضيحية لتبسيط الفكرة، مش رينجات واقعية للسوق.",
+                chapters: [
+                    { title: "مقدمة وخريطة الفيديو", start: 0, desc: "خريطة الدرس: هيكل الكامبين، هدف الإعلان، استراتيجية المزايدة، والنتائج والمقاييس — مصطلحات مشتركة بين أغلب المنصات." },
+                    { title: "هيكل الكامبين: Campaign وAd Set وAd", start: 57, desc: "تلات مستويات: الكامبين وبيتحدد فيها الهدف، جواها Ad Set أو أكتر وبيتحدد فيه الجمهور، وجوه كل Ad Set كذا إعلان (فيديو، صورة، كاروسيل، ريل) عشان المنصة تختبر وتوجّه الصرف للأحسن. مثال: كامبين رسائل فيها Ad Set لمصر وآخر للإمارات بنفس الكريتيف وسعر مختلف." },
+                    { title: "A/B Test", start: 271, desc: "تنزيل نفس المحتوى بصيغتين (كابشنين، صورتين، فيديوهين) وعرض كل صيغة على عينة، والمنصة تصرف على اللي جاب تفاعل أعلى." },
+                    { title: "أهداف الإعلان (Goals)", start: 347, desc: "خمسة أهداف عامة: Awareness للوعي، Engagement للتفاعل، Traffic لزيارات الموقع، Leads لعملاء بيسجلوا في فورم، وSales للمبيعات من موقع أو واتساب أو ماسنجر." },
+                    { title: "Bid Strategy ونظام المزاد", start: 539, desc: "استراتيجية المزايدة هي الطريقة اللي بتقول بيها للمنصة تصرف فلوسك إزاي وعلى أساس إيه. والإعلانات ماشية بنظام مزاد: معلنين كتير بيتنافسوا على نفس الجمهور، وحجم الميزانية عامل من عوامل النتائج." },
+                    { title: "Highest Volume", start: 631, desc: "بتقول للمنصة: هاتي أقصى نتيجة ممكنة بالميزانية دي — أقصى كليكس أو كونفرجنز أو ليدز — من غير سقف لتكلفة النتيجة الواحدة." },
+                    { title: "Cost Cap مقابل Bid Cap", start: 704, desc: "في الحالتين بتحط قيمة للنتيجة. الـCost Cap بيستهدف المتوسط: ممكن نتيجة بـ8 ونتيجة بـ12 والمتوسط 10. الـBid Cap سقف صارم: النتيجة ما تعديش الرقم أبدًا، ممكن تيجي بأقل بس مش بأكتر." },
+                    { title: "Target CPA", start: 799, desc: "بتحدد تكلفة مستهدفة لكل نتيجة، والمنصة بتحاول تفضل حوالين الرقم ده اعتمادًا على الذكاء الاصطناعي وسجل سلوك العملاء. فكرته قريبة من Cost Cap، والاختلاف غالبًا في المسمى من منصة لمنصة." },
+                    { title: "Target ROAS", start: 888, desc: "بتحدد عائد مستهدف على الصرف: صرفت 1000 ورجعلك مبيعات 2000 يبقى ROAS يساوي 2. بينفع أكتر مع المتاجر والشراء أونلاين لأن المنصة شايفة قيمة الأوردرات، وصعب حسابه بدقة في حملات الرسائل." },
+                    { title: "النتائج (Results): مدخل", start: 1145, desc: "الداشبورد اللي بيظهر بعد التشغيل: صرفت كام وجبت إيه، وكل رقم لو اتغير المفروض تاخد أكشن على أساسه. المصطلحات شبه بعضها، فالجزء ده بيشرح الفروق." },
+                    { title: "Budget وAmount Spent", start: 1204, desc: "الميزانية Daily يومية أو Lifetime إجمالية على مدة الكامبين والمنصة توزعها بحريتها. والـAmount Spent هو اللي اتصرف فعليًا لحد دلوقتي، وبيفرق عن الميزانية المحطوطة." },
+                    { title: "Cost Per بأنواعه وCPC", start: 1306, desc: "التكلفة لكل نتيجة = المصروف ÷ عدد النتائج: Cost Per Purchase أو Message أو Lead أو CPA. والـCPC معناه بيختلف: في السوشيال أي نقرة بتتحسب، أما في جوجل فالكليك غالبًا نية شراء ومعدل تحويله أعلى." },
+                    { title: "CPM: تكلفة الألف ظهور", start: 1439, desc: "CPM = المصروف ÷ عدد مرات الظهور × 1000. بيتحسب بالألف لأن الظهور أعداده ضخمة وحسابه بالواحد هيطلع أرقام ملخبطة." },
+                    { title: "Reach وImpressions وFrequency", start: 1677, desc: "الريتش: الإعلان وصل لكام شخص. الإمبريشنز: ظهر كام مرة. الفريكونسي: متوسط مرات المشاهدة للشخص (إمبريشنز ÷ ريتش). فريكونسي بيعلى ونتائج بتقل يعني بتلف على نفس الجمهور: غيّر الكريتيف أو وسّع الجمهور — مع إن منتجات معينة محتاجة فريكونسي عالي قبل الأكشن." },
+                    { title: "ROAS مقابل ROI", start: 1923, desc: "الـROAS بيقيس الإعلانات بس (مبيعات ÷ صرف إعلاني). الـROI بيقيس المشروع كله بعد كل التكاليف: منتج، خامات، إيجار، مرتبات، تصميم — فهو غالبًا أقل من ROAS، وهو الرقم الحقيقي لصاحب البيزنس. متخليش رقم ROAS كبير يخدعك." },
+                    { title: "CTR وConversion Rate", start: 2274, desc: "الـCTR = الكليكس ÷ الإمبريشنز × 100، وكل ما يعلى يبقى الإعلان بيشد أكتر. والـConversion Rate = الكونفرجنز ÷ الأساس × 100، والأساس بيختلف من منصة لمنصة: زيارات موقع أو إمبريشنز أو كليكس. قبل ما تحكم على الرقم، اعرف المنصة حاسباه على إيه." },
+                    { title: "خاتمة", start: 2617, desc: "المصطلحات دي لغة مشتركة هتحتاجها في الشغل والإنترفيو والبريزنتيشن، والتطبيق العملي للإعلانات في فيديوهات تانية." }
+                ],
+                quiz: [
+                    { q: "إيه الفرق بين Cost Cap وBid Cap؟",
+                      options: ["Cost Cap متوسط مستهدف، وBid Cap سقف صارم ما يتعداش", "الاتنين نفس الحاجة بالظبط", "Bid Cap للمتاجر وCost Cap للرسائل بس"],
+                      correct: 0, explain: "Cost Cap بيستهدف المتوسط (8 و12 متوسطهم 10)، وBid Cap النتيجة ما تعديش الرقم أبدًا." },
+                    { q: "صرفت 1000 ورجعلك مبيعات 2000، الـROAS كام؟",
+                      options: ["0.5", "2", "2000"],
+                      correct: 1, explain: "ROAS = المبيعات ÷ الصرف الإعلاني = 2000 ÷ 1000 = 2." },
+                    { q: "الفريكونسي بيعلى والنتائج بتقل، ده غالبًا معناه إيه؟",
+                      options: ["الإعلان ناجح ولازم تزود الميزانية فورًا", "بتلف على نفس الجمهور — غيّر الكريتيف أو وسّع الجمهور", "البيكسل بايظ ولازم يتعاد تركيبه"],
+                      correct: 1, explain: "فريكونسي عالي مع نتائج نازلة علامة إن نفس الناس شافت الإعلان كتير؛ غيّر الكريتيف أو الجمهور." },
+                    { q: "إيه الفرق بين ROAS وROI؟",
+                      options: ["ROAS للإعلانات بس، وROI للمشروع كله بعد كل التكاليف", "ROI دايمًا أكبر من ROAS", "الاتنين بيتحسبوا بنفس المعادلة"],
+                      correct: 0, explain: "ROI بيخصم كل تكاليف البيزنس (منتج، إيجار، مرتبات) فغالبًا أقل من ROAS، وهو الرقم الحقيقي لصاحب البيزنس." },
+                    { q: "قبل ما تقارن Conversion Rate بين منصتين، لازم تتأكد من إيه؟",
+                      options: ["لون الداشبورد في كل منصة", "أساس الحساب: زيارات ولا إمبريشنز ولا كليكس", "عدد المتابعين على الصفحة"],
+                      correct: 1, explain: "الأساس بيختلف من منصة لمنصة، فالنسبة نفسها معناها بيختلف تمامًا. اسأل دايمًا: محسوب على إيه؟" }
+                ],
+                starters: ["إيه الفرق بين ROAS و ROI؟", "ازاي أحسب الـ CPM؟", "الفريكونسي العالي معناه إيه؟"]
+            },
+            104: {
+                arTitle: "تحليل الأداء والتحسين",
+                arDesc: "دراسة حالة من حساب إعلاني حقيقي في التجارة الإلكترونية: إيقاع التحليل، السكيلينج التدريجي، البريك إيفن والتسعير، تحليل الكريتيف بالهوك والبادي، وليه مطاردة كوست رخيص على منتج رخيص فخ.",
+                outcomes: [
+                    "إيقاع تحليل ثابت: 24 ساعة و48 ساعة وأسبوع بدل قرارات انفعالية",
+                    "السكيلينج 20% في المرة — مش قفزات 50–60%",
+                    "البريك إيفن قبل الحكم على الكوست: كوست عالي ممكن يكون رابح",
+                    "هامش محترم بيستحمل تقلب الكوست وبيسمح بالسكيلينج",
+                    "تحليل الكريتيف بنسب المشاهدة وتركيب هوك قوي على بادي بيبيع",
+                    "احسب الكوست النهائي شامل المرتجعات والتشغيل، مش كوست الإعلان بس"
+                ],
+                overview: "دراسة حالة من حساب إعلاني حقيقي في التجارة الإلكترونية بالمغرب، صرفه في حدود 1000–1500 دولار أسبوعيًا. بيشرح إزاي بيحلل الحساب وياخد قراراته: إيقاع التحليل، السكيلينج، البريك إيفن والتسعير، تحليل الكريتيف بالهوك والبادي، وليه مطاردة كوست رخيص على منتج رخيص فخ. الدرس عملي وتطبيقي، لكنه مبني على حالة واحدة وأرقامها — خد منه طريقة التفكير مش الأرقام كقواعد عامة.",
+                chapters: [
+                    { title: "مقدمة وأرقام الحساب", start: 0, desc: "بيشارك أرقامًا حقيقية من حسابه — الربح والخسارة وسعر البيع — عشان يوريك التحليل على أرقام كبيرة نسبيًا: إزاي يعرف إن التسعير والماركتنج مناسبين وإنه رابح فعلًا." },
+                    { title: "آخر 14 يوم: الصرف ومتوسط الكوست", start: 91, desc: "في آخر 14 يوم صرف الحساب حوالي 1799 دولار بمتوسط كوست حوالين 6 دولار، بيطلع وينزل." },
+                    { title: "إيقاع التحليل: 24 و48 ساعة وأسبوع", start: 108, desc: "شغله اليومي تحليل على تلات إيقاعات: 24 ساعة، 48 ساعة، وأسبوع — وبالإيقاعات دي بياخد القرار الصح في الوقت المناسب بدل رد الفعل على رقم يوم واحد." },
+                    { title: "كامبين شغالة والسكيلينج بـ20%", start: 132, desc: "كامبين شغالة من يوم 22 وجابت 33 أوردر في آخر 7 أيام، والأوردرات بتقل نسبيًا مع السكيلينج. قاعدته: زيادات 20% في المرة، أبدًا مش 50 أو 60%. الكوست الحالي حوالين 3 دولار ومربح جدًا مقارنة بالبريك إيفن." },
+                    { title: "البريك إيفن والتسعير والهامش", start: 189, desc: "أول حاجة لازم الميديا باير يعرفها هي البريك إيفن: الكوست اللي عنده نقطة التعادل. في حالته حوالين 12–13 دولار لأن منتجاته بـ500 و599 درهم وهامشها 150–200 درهم، فحتى لو الكوست اتضاعف 3 أو 4 مرات يفضل رابح. اعرف هامشك وبريك إيفنك قبل ما تحكم على أي كوست." },
+                    { title: "فخ المنتج الرخيص وجودة المنتج", start: 287, desc: "اللي بيطارد كوست دولار أو دولار ونص غالبًا بيبيع منتج بـ99–120 درهم؛ جمهور السعر الرخيص ثقته أقل والمرتجعات أعلى. الشغل على جودة المنتج وهامش محترم بيخلي الكوست في منطقة الربح وبيسمح بالسكيلينج." },
+                    { title: "تحليل الكريتيف: الهوك والبادي", start: 308, desc: "بيحلل الفيديوهات بنسب المشاهدة (مين شاف 25% ومين كمل 50%) عشان يعرف الهوك شغال فين. فيديو هوكه قوي بس ما بيحوّلش، وفيديو بيحوّل بس هوكه ضعيف؟ خد هوك القوي وركّبه على بادي اللي بيبيع، وطلّع نسخ جديدة تختبرها." },
+                    { title: "ثبات المبيعات والستوك", start: 457, desc: "أيام متتالية بأوردرات في حدود 58–65 أوردر يوميًا، والثبات ده هو الهدف: شغل مستقر بيتحرك على حسب الستوك المتاح وعوامل التشغيل، مش قفزات عشوائية." },
+                    { title: "حسابات المنتج الرخيص كاملة", start: 486, desc: "منتج بـ120–130 درهم محتاج كوست تحت دولار مع تأكيد أوردرات 65–80% وتسليم حوالين 80% عشان الكوست النهائي يطلع حوالين دولارين ونص؛ وبعد خصم الشحن والتغليف والمرتجعات والكريتيف ووقتك من سعر 99 درهم غالبًا مفيش ربح. الحساب الكامل بيكشف إن الكوست الرخيص مش رخيص." },
+                    { title: "مهارتين: الزوايا وإدارة الحساب", start: 543, desc: "الأولى صناعة الكريتيف: سكريبتات وزوايا تسويقية وبيرسونا وفهم المنتج والرد على الاعتراضات ثم اختبار الزوايا. والتانية إدارة الحساب الإعلاني: ناس كتير بتتلخبط من كتر الكريتيف، توقف في وقت غلط أو تطلق بعشوائية. مع أي عميل بيبدأ بمراجعة الحساب والأخطاء والميزانية وخطة يوم بيوم وأسبوع بأسبوع." },
+                    { title: "عرض خدمة الميديا باينج", start: 636, desc: "بيختم بعرض خدمة الميديا باينج لمن لا يملك الوقت أو عايز يطلع من خسارة أو مبيعات قليلة، ولينك واتساب في الوصف." }
+                ],
+                quiz: [
+                    { q: "قاعدة السكيلينج في الدرس: تزود الميزانية بكام في المرة؟",
+                      options: ["50–60% عشان تكبر بسرعة", "20% في المرة وتراقب الأثر", "تضاعفها مرة واحدة"],
+                      correct: 1, explain: "السكيلينج بزيادات 20% في المرة، أبدًا مش قفزات 50 أو 60%." },
+                    { q: "إيقاع التحليل اللي بيشتغل بيه في الدرس إيه؟",
+                      options: ["قرار فوري على رقم كل ساعة", "24 ساعة و48 ساعة وأسبوع", "مراجعة مرة واحدة في الشهر"],
+                      correct: 1, explain: "تلات إيقاعات — يومي و48 ساعة وأسبوعي — بدل رد الفعل على رقم يوم واحد." },
+                    { q: "كوست 3 دولار وبريك إيفن 12–13 دولار، الحكم الصح إيه؟",
+                      options: ["الكوست غالي ولازم يقف", "مربح جدًا لأن الكوست أقل بكتير من البريك إيفن", "ما ينفعش نحكم من غير ما نشوف الـCTR"],
+                      correct: 1, explain: "الحكم على الكوست دايمًا مقارنة بالبريك إيفن والهامش، مش بالرقم لوحده." },
+                    { q: "فيديو هوكه قوي وبيجيب كليكس بس ما بيحوّلش، وفيديو تاني بيحوّل بس هوكه ضعيف. الحل في الدرس؟",
+                      options: ["توقف الاتنين وتبدأ من الصفر", "تركّب هوك الفيديو القوي على بادي الفيديو اللي بيبيع وتختبر نسخ جديدة", "تزود ميزانية الفيديو اللي ما بيحوّلش"],
+                      correct: 1, explain: "تحليل نسب المشاهدة بيكشف الهوك الشغال، وتركيبه على البادي البائع بيولّد كريتيف رابحة باستمرار." },
+                    { q: "ليه مطاردة كوست دولار على منتج رخيص فخ حسب الدرس؟",
+                      options: ["لأن المنصة بتمنع الكوست الرخيص", "لأن الحساب الكامل — تأكيد وتسليم ومرتجعات وشحن وتغليف — غالبًا بياكل الربح", "لأن المنتجات الرخيصة ما بتتباعش أونلاين"],
+                      correct: 1, explain: "الكوست النهائي للأوردر المسلّم فعليًا هو الرقم الحقيقي، مش كوست الإعلان لوحده." }
+                ],
+                starters: ["ازاي أحسب البريك إيفن لمنتجي؟", "أعمل سكيلينج إزاي من غير ما أخسر؟", "إيه فخ المنتج الرخيص؟"]
             }
         };
 
+        // --- STUDENT PROGRESS (localStorage, no accounts) ---
+        const KZA_PROGRESS_KEY = 'kza-progress-v1';
+        const KZA_NOTES_KEY = 'kza-notes-v1';
+        const KZA_THEME_KEY = 'kza-theme';
+        function kzaStoreGet(key) { try { return JSON.parse(localStorage.getItem(key)) || null; } catch (e) { return null; } }
+        function kzaStoreSet(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+        function loadProgress() {
+            const p = kzaStoreGet(KZA_PROGRESS_KEY) || {};
+            if (!p.completed) p.completed = {};
+            if (!p.quizBest) p.quizBest = {};
+            return p;
+        }
+        function saveProgress(p) { kzaStoreSet(KZA_PROGRESS_KEY, p); }
+        function isLessonComplete(courseId) { return !!loadProgress().completed[courseId]; }
+        function setLessonComplete(courseId, done) {
+            const p = loadProgress();
+            if (done) p.completed[courseId] = true; else delete p.completed[courseId];
+            saveProgress(p);
+            return !!p.completed[courseId];
+        }
+        function quizBestScore(courseId) { return loadProgress().quizBest[courseId] || 0; }
+        function recordQuizScore(courseId, score, total) {
+            const p = loadProgress();
+            const best = Math.max(p.quizBest[courseId] || 0, score);
+            p.quizBest[courseId] = best;
+            const passed = score >= Math.ceil(total * 0.6);
+            if (passed) p.completed[courseId] = true;
+            saveProgress(p);
+            return { best: best, passed: passed };
+        }
+        function levelProgress(levelId) {
+            const list = courses.filter(c => c.levelId === levelId);
+            const done = list.filter(c => isLessonComplete(c.id)).length;
+            return { done: done, total: list.length, pct: list.length ? Math.round(done / list.length * 100) : 0 };
+        }
+        function progressBarHtml(levelId) {
+            const pr = levelProgress(levelId);
+            if (!pr.total) return '';
+            return `<div class="kza-progress" dir="rtl" lang="ar"><div class="kza-progress-track"><div class="kza-progress-fill" style="width:${pr.pct}%"></div></div><div class="kza-progress-label">تقدمك: ${pr.done} من ${pr.total} دروس&nbsp;(${pr.pct}%)</div></div>`;
+        }
+        function certEligible() {
+            const p = loadProgress();
+            return [101, 102, 103, 104].every(id => p.completed[id] && (p.quizBest[id] || 0) >= 3);
+        }
+        function escHtml(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+        function loadVideoAt(videoId, start, scroll) {
+            let box = videoId ? document.querySelector('.video-embed[data-video-id="' + videoId + '"]') : null;
+            if (!box) box = document.querySelector('.video-embed');
+            if (!box || !videoId) return false;
+            const iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&start=' + Math.max(0, Math.floor(start) || 0);
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.allowFullscreen = true;
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            box.replaceChildren(iframe);
+            box.classList.remove('video-facade');
+            if (scroll !== false) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return true;
+        }
+        function courseToolbarHtml(course) {
+            const done = isLessonComplete(course.id);
+            const best = quizBestScore(course.id);
+            return `<div class="kza-toolbar" dir="rtl" lang="ar">
+                <button type="button" class="kza-btn${done ? ' kza-btn-done' : ''}" id="kza-complete-btn" data-course="${course.id}">${done ? '✓ خلصت الدرس ده' : 'علّم الدرس كمكتمل'}</button>
+                ${LESSON_EXTRAS[course.id] ? '<button type="button" class="kza-btn kza-btn-ghost" id="kza-print-btn">تحميل الملخص</button>' : ''}
+                ${best ? `<span class="kza-best">أحسن نتيجة اختبار: ${best} من 5</span>` : ''}
+            </div>`;
+        }
+        function notesHtml(course) {
+            const notes = kzaStoreGet(KZA_NOTES_KEY) || {};
+            return `<section class="kza-card kza-notes" dir="rtl" lang="ar"><h2>ملاحظاتي</h2><p class="kza-sub">اكتب ملاحظاتك على الدرس — بتتحفظ تلقائيًا على جهازك.</p><textarea id="kza-notes" data-course="${course.id}" placeholder="اكتب هنا أهم اللي طلعت بيه من الدرس...">${escHtml(notes[course.id] || '')}</textarea><p class="kza-save-state" id="kza-notes-state"></p></section>`;
+        }
+        function printSheetHtml(course, x) {
+            let lastGroup = '';
+            const chapters = x.chapters.map((c, i) => {
+                const head = c.group && c.group !== lastGroup ? `<h2>${c.group}</h2>` : '';
+                lastGroup = c.group || lastGroup;
+                return head + `<li><strong>${i + 1}. ${c.title}</strong> (${fmtChapterTime(c.start)})<br>${c.desc}</li>`;
+            }).join('');
+            return `<section class="kza-print-sheet kza-print-summary-sheet" dir="rtl" lang="ar">
+                <h1>${x.arTitle}</h1><p>${x.arDesc}</p>
+                <h2>هتستفيد إيه</h2><ul>${x.outcomes.map(o => `<li>${o}</li>`).join('')}</ul>
+                <h2>ملخص الدرس</h2><p>${x.overview}</p>
+                <h2>أقسام الدرس</h2><ol>${chapters}</ol>
+                <p>أكاديمية كنوز — المستوى الأول</p>
+            </section>`;
+        }
+        function chatHtml(course) {
+            const x = LESSON_EXTRAS[course.id];
+            const starters = (x && x.starters) || [];
+            return `<section class="kza-chat" dir="rtl" lang="ar" id="kza-chat">
+  <h2>اسأل عن الدرس</h2>
+  <p class="kza-sub">مساعد بيجاوب من محتوى الدرس ده بس — جرّب تسأله عن أي نقطة وقفت معاك، أو دوس «اختبرني» وهو هيسألك.</p>
+  <div class="kza-log" id="kza-log" aria-live="polite"></div>
+  <div class="kza-starters" id="kza-starters">
+    ${starters.map(s => `<button type="button" class="kza-starter">${s}</button>`).join('')}
+    <button type="button" class="kza-starter" id="kza-quizme">اختبرني</button>
+  </div>
+  <div class="kza-quizmode" id="kza-quizmode" hidden>
+    <span class="kza-quizmode-note">وضع الاختبار: جاوب على سؤال المساعد في الرسالة الجاية.</span>
+    <button type="button" class="kza-starter" id="kza-quiz-cancel">ارجع للأسئلة العادية</button>
+  </div>
+  <form class="kza-form" id="kza-form">
+    <input class="kza-input" id="kza-input" type="text" maxlength="500" placeholder="اكتب سؤالك عن الدرس..." autocomplete="off">
+    <button class="kza-send" id="kza-send" type="submit">اسأل</button>
+  </form>
+</section>`;
+        }
+        // --- LEVEL 1 CERTIFICATE ---
+        function certHtml() {
+            const p = loadProgress();
+            const name = escHtml(p.certName || '');
+            const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            return `<section class="kza-cert" dir="rtl" lang="ar">
+                <h2>مبروك! خلصت المستوى الأول</h2>
+                <p>كملت الدروس الأربعة ونجحت في اختباراتها. اكتب اسمك واعمل شهادتك من أكاديمية كنوز.</p>
+                <div class="kza-search-box">
+                    <input type="text" class="kza-cert-name" maxlength="60" placeholder="اسمك زي ما تحب يظهر في الشهادة" value="${name}">
+                    <button type="button" class="kza-btn kza-cert-make">اعمل الشهادة</button>
+                </div>
+                <canvas class="kza-cert-canvas" width="1200" height="850"></canvas>
+                <div class="kza-cert-actions">
+                    <a class="kza-btn kza-cert-download" download="kunuz-academy-level1-certificate.png" hidden>تحميل الشهادة PNG</a>
+                    <button type="button" class="kza-btn kza-btn-ghost kza-cert-print">طباعة الشهادة</button>
+                </div>
+            </section>
+            <section class="kza-print-sheet kza-print-cert-sheet" dir="rtl" lang="ar">
+                <h1>شهادة إتمام</h1>
+                <p>تشهد أكاديمية كنوز بأن</p>
+                <h2 class="kza-cert-print-name">${name || 'طالب أكاديمية كنوز'}</h2>
+                <p>قد أتم بنجاح المستوى الأول — التأسيس</p>
+                <p>${today}</p>
+            </section>`;
+        }
+        function drawCertificate(canvas, name) {
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return false;
+            const W = canvas.width, H = canvas.height;
+            ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = '#f97316'; ctx.lineWidth = 10; ctx.strokeRect(36, 36, W - 72, H - 72);
+            ctx.strokeStyle = 'rgba(249,115,22,0.4)'; ctx.lineWidth = 2; ctx.strokeRect(58, 58, W - 116, H - 116);
+            ctx.fillStyle = '#f97316'; ctx.fillRect(W / 2 - 90, 128, 180, 6);
+            // Canvas fillText shapes Arabic correctly; direction rtl + centered align keeps name/text order right.
+            ctx.direction = 'rtl'; ctx.textAlign = 'center';
+            ctx.fillStyle = '#fdba74'; ctx.font = '700 34px Tajawal, sans-serif';
+            ctx.fillText('أكاديمية كنوز', W / 2, 112);
+            ctx.fillStyle = '#ffffff'; ctx.font = '800 72px Tajawal, sans-serif';
+            ctx.fillText('شهادة إتمام', W / 2, 240);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = '400 32px Tajawal, sans-serif';
+            ctx.fillText('تشهد أكاديمية كنوز بأن', W / 2, 322);
+            ctx.fillStyle = '#f97316'; ctx.font = '800 64px Tajawal, sans-serif';
+            ctx.fillText(name, W / 2, 424);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = '400 32px Tajawal, sans-serif';
+            ctx.fillText('قد أتم بنجاح', W / 2, 506);
+            ctx.fillStyle = '#ffffff'; ctx.font = '800 48px Tajawal, sans-serif';
+            ctx.fillText('المستوى الأول — التأسيس', W / 2, 584);
+            ctx.fillStyle = '#94a3b8'; ctx.font = '400 28px Tajawal, sans-serif';
+            ctx.fillText(new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }), W / 2, 676);
+            ctx.direction = 'ltr'; ctx.fillStyle = '#64748b'; ctx.font = '600 24px Inter, sans-serif';
+            ctx.fillText('KUNUZ ACADEMY', W / 2, 762);
+            return true;
+        }
+        // --- HOMEPAGE: roadmap, transcript search, glossary CTA ---
+        function roadmapHtml() {
+            const steps = levels.slice(0, 10).map(level => {
+                const isActive = level.id === 1, isAvailable = level.status === 'available';
+                const title = level.id === 10 ? 'إدارة شركة كاملة بالذكاء الاصطناعي' : (level.title.ar || ('المستوى ' + level.id));
+                const status = isActive ? 'متاح الآن — ابدأ من هنا' : isAvailable ? 'متاح' : 'قريبًا';
+                const cls = 'kza-road-step' + (isActive ? ' kza-road-active' : isAvailable ? ' kza-road-next' : ' kza-road-soon');
+                const inner = `<div class="kza-road-num">${level.id}</div><h3>${title}</h3><span class="kza-road-status">${status}</span>${isActive ? progressBarHtml(1) : ''}`;
+                return isAvailable
+                    ? `<a href="#/level/${level.id}" class="${cls}" style="text-decoration:none;display:block">${inner}</a>`
+                    : `<div class="${cls}">${inner}</div>`;
+            }).join('');
+            return `<section class="py-12 border-t border-brand-100" dir="rtl" lang="ar">
+                <h2 class="text-xl font-bold text-brand-500 mb-2">خارطة الطريق: من التأسيس لإدارة شركة بالذكاء الاصطناعي</h2>
+                <p class="text-brand-700 mb-6">عشر مستويات بتبني عليك خطوة بخطوة — المستوى الأول متاح دلوقتي بالكامل.</p>
+                <div class="kza-roadmap">${steps}</div>
+            </section>`;
+        }
+        function transcriptSearchHtml() {
+            return `<section class="py-12 border-t border-brand-100" dir="rtl" lang="ar">
+                <div class="kza-card">
+                    <h2>ابحث في الدروس</h2>
+                    <p class="kza-sub">ابحث جوه كلام الدروس نفسها، وهنوصلك للدقيقة اللي اتشرحت فيها النقطة.</p>
+                    <form class="kza-search-box" id="kza-ts-form">
+                        <input type="search" id="kza-ts-input" placeholder="مثال: بريك إيفن، جمهور مشابه، فريكونسي..." autocomplete="off">
+                        <button type="submit" class="kza-btn">ابحث</button>
+                    </form>
+                    <div class="kza-ts-results" id="kza-ts-results" aria-live="polite"></div>
+                </div>
+            </section>`;
+        }
+        function glossaryCtaHtml() {
+            return `<section class="py-12 border-t border-brand-100" dir="rtl" lang="ar">
+                <div class="kza-card" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">
+                    <div><h2 style="margin-bottom:0.25rem">قاموس المصطلحات</h2><p class="kza-sub" style="margin:0">أهم مصطلحات الميديا باينج بالعربي البسيط، مع مثال صغير لكل مصطلح.</p></div>
+                    <a href="#/glossary" class="kza-btn" style="text-decoration:none">افتح القاموس</a>
+                </div>
+            </section>`;
+        }
+        // --- GLOSSARY ---
+        const GLOSSARY = [
+            { en: 'CTR (Click-Through Rate)', ar: 'معدل النقر', def: 'نسبة اللي داسوا على الإعلان من اللي شافوه: الكليكس ÷ مرات الظهور × 100. كل ما يعلى يبقى الكريتيف بيشد أكتر.', ex: 'ظهر 10,000 مرة واتداس 150 مرة، يبقى CTR = 1.5%.' },
+            { en: 'CPC (Cost Per Click)', ar: 'تكلفة النقرة', def: 'بتدفع كام في المتوسط مقابل كل كليك: المصروف ÷ عدد الكليكس.', ex: 'صرفت 500 جنيه وجبت 250 كليك، يبقى CPC = 2 جنيه.' },
+            { en: 'CPM (Cost Per Mille)', ar: 'تكلفة الألف ظهور', def: 'تكلفة كل 1000 مرة يظهر فيها إعلانك: المصروف ÷ مرات الظهور × 1000. مؤشر على تكلفة الوصول في السوق.', ex: 'صرفت 300 جنيه وظهرت 20,000 مرة، يبقى CPM = 15 جنيه.' },
+            { en: 'CPA (Cost Per Acquisition)', ar: 'تكلفة الحصول على عميل', def: 'تكلفة النتيجة الواحدة اللي بتستهدفها، زي أوردر أو ليد: المصروف ÷ عدد النتائج.', ex: 'صرفت 1000 جنيه وجبت 20 أوردر، يبقى CPA = 50 جنيه.' },
+            { en: 'ROAS (Return on Ad Spend)', ar: 'العائد على الصرف الإعلاني', def: 'المبيعات اللي رجعت مقابل كل جنيه إعلانات: المبيعات ÷ الصرف الإعلاني. بيقيس الإعلان بس، مش ربح البيزنس كله.', ex: 'صرفت 1000 ورجع مبيعات 4000، يبقى ROAS = 4.' },
+            { en: 'ROI (Return on Investment)', ar: 'العائد على الاستثمار', def: 'ربح المشروع كله بعد كل التكاليف: منتج وشحن ومرتبات وإيجار وإعلانات. هو الرقم الحقيقي لصاحب البيزنس.', ex: 'مبيعات 4000 وكل التكاليف 3200، يبقى الربح 800 وROI = 25%.' },
+            { en: 'CVR (Conversion Rate)', ar: 'معدل التحويل', def: 'نسبة اللي عملوا الأكشن المطلوب (شراء مثلًا) من أساس معين: زيارات موقع أو كليكس. لازم تعرف الأساس قبل ما تحكم.', ex: '1000 زيارة و30 أوردر، يبقى CVR = 3% من الزيارات.' },
+            { en: 'Frequency', ar: 'تكرار الظهور', def: 'متوسط عدد مرات مشاهدة الشخص الواحد لإعلانك: مرات الظهور ÷ الريتش. عالي مع نتائج نازلة يعني بتلف على نفس الجمهور.', ex: 'ظهور 30,000 وريتش 10,000، يبقى الفريكونسي = 3.' },
+            { en: 'Reach', ar: 'الوصول', def: 'عدد الأشخاص المختلفين اللي شافوا إعلانك مرة واحدة على الأقل.', ex: 'ريتش 10,000 يعني 10 آلاف شخص شافوا الإعلان.' },
+            { en: 'Impressions', ar: 'مرات الظهور', def: 'عدد مرات ظهور الإعلان إجمالًا، حتى لو نفس الشخص شافه أكتر من مرة.', ex: 'شخص واحد شاف الإعلان 3 مرات = 3 إمبريشنز وريتش 1.' },
+            { en: 'Custom Audience', ar: 'الجمهور المخصص', def: 'ناس اتفاعلت مع بيزنسك فعلًا — زاروا الموقع، اشتروا، كلموك — متجمعين في جمهور تستهدفه تاني.', ex: 'جمهور لكل اللي ضافوا للسلة آخر 30 يوم وما اشتروش.' },
+            { en: 'Lookalike Audience', ar: 'الجمهور المشابه', def: 'المنصة تجيبلك ناس جداد شبه جمهور عندك أصلًا، زي شبه اللي اشتروا منك. نسبة التشابه من 1% لـ10%.', ex: 'مشابه 3% من جمهور المشترين لتوسيع الوصول.' },
+            { en: 'CBO (Campaign Budget Optimization)', ar: 'ميزانية على مستوى الحملة', def: 'الميزانية بتتحط على الكامبين والمنصة توزعها بين الأد سيتس حسب الأداء.', ex: 'ميزانية 500 جنيه للكامبين، والمنصة تصرف أكتر على الأد سيت الرابح.' },
+            { en: 'ABO (Ad Set Budget Optimization)', ar: 'ميزانية على مستوى مجموعة الإعلانات', def: 'كل أد سيت ليه ميزانيته المستقلة، فإنت المتحكم في صرف كل جمهور أو كريتيف.', ex: 'أد سيت للجمهور البارد بـ200 وآخر للريتارجتنج بـ100.' },
+            { en: 'Bid Cap', ar: 'سقف المزايدة', def: 'سقف صارم لتكلفة النتيجة: المنصة ما تتجاوزوش أبدًا، ممكن تجيب بأقل بس مش بأكتر.', ex: 'سقف 10 جنيه للرسالة، فمفيش رسالة هتعدي 10.' },
+            { en: 'Cost Cap', ar: 'سقف التكلفة المتوسط', def: 'تكلفة مستهدفة للمتوسط: نتيجة ممكن تيجي أرخص ونتيجة أغلى، والمتوسط يفضل حوالين الرقم.', ex: 'رسالة بـ8 ورسالة بـ12، المتوسط 10 وهو المستهدف.' },
+            { en: 'Break-even', ar: 'نقطة التعادل', def: 'أقصى تكلفة أوردر تقدر تتحملها من غير ما تخسر، بعد حساب الهامش وكل التكاليف. الحكم على الكوست بيكون مقارنة بيه.', ex: 'بريك إيفن 100 جنيه وكوستك 60، يبقى إنت في منطقة الربح.' },
+            { en: 'Hook', ar: 'الخطاف', def: 'أول ثواني في الفيديو أو أول سطر في الكوبي، وظيفته يوقف العميل ويخليه يكمل.', ex: 'سؤال صادم أو نتيجة سريعة في أول 3 ثواني.' },
+            { en: 'Creative', ar: 'المادة الإعلانية', def: 'الفيديو أو الصورة أو الكوبي اللي العميل بيشوفه. هو الاستهداف الفعلي في أغلب الحملات الحديثة.', ex: 'فيديو UGC بيوري المنتج وهو بيتحل بيه مشكلة.' },
+            { en: 'Funnel', ar: 'قمع التسويق', def: 'رحلة العميل من أول ما يعرفك لحد ما يشتري ويرجع تاني: وعي، اهتمام، قرار، شراء، ولاء.', ex: 'إعلان تعريفي، ثم ريتارجتنج لزوار المنتج، ثم عرض للشراء.' },
+            { en: 'Retargeting', ar: 'إعادة الاستهداف', def: 'استهداف ناس اتفاعلت معاك قبل كده برسالة أقرب للشراء، لأنهم أقرب للقرار من الجمهور البارد.', ex: 'إعلان خصم للي ضافوا للسلة وما كملوش الشراء.' },
+            { en: 'Pixel', ar: 'البكسل', def: 'كود بيتركب على موقعك ويسجل تصرفات الزوار — مشاهدة منتج، إضافة للسلة، شراء — عشان المنصة تتعلم وتعمل جماهير.', ex: 'البيكسل سجل 200 عملية شراء، فبنيت منها جمهور مشابه.' },
+            { en: 'CAPI (Conversions API)', ar: 'واجهة برمجة التحويلات', def: 'إرسال أحداث الموقع من السيرفر مباشرة للمنصة، بيكمل البيكسل وبيعوض فقد البيانات بعد قيود الخصوصية.', ex: 'حدث الشراء بيتبعت من السيرفر حتى لو المتصفح حجب البيكسل.' },
+            { en: 'Catalog', ar: 'كتالوج المنتجات', def: 'قائمة منتجاتك بصورها وأسعارها مربوطة بالمنصة، بتسمح بإعلانات ديناميكية تعرض لكل عميل المنتج المناسب.', ex: 'عميل شاف حذاء معين، فيظهرله نفس الحذاء بسعره في الإعلان.' },
+            { en: 'Testing', ar: 'الاختبار', def: 'تجربة متغير واحد في المرة — كريتيف أو جمهور أو عرض — وثبات الباقي، عشان تعرف سبب النتيجة بجد.', ex: 'نفس الجمهور والميزانية، وفيديوهين مختلفين بس.' },
+            { en: 'Scaling', ar: 'التوسع', def: 'تكبير اللي نجح في التيستنج بزيادات تدريجية في الميزانية أو جماهير جديدة، من غير ما تكسر الأداء.', ex: 'كامبين رابحة تزود ميزانيتها 20% في المرة وتراقب.' },
+            { en: 'Persona', ar: 'شخصية العميل', def: 'صورة مرسومة لعميلك المثالي: عمره وشغله وقدرته الشرائية ومشاكله والمنصات اللي عليها، عشان تخاطبه صح.', ex: 'أم شغالة 30 سنة بتشتري أونلاين بالليل من إنستجرام.' },
+            { en: 'AOV (Average Order Value)', ar: 'متوسط قيمة الطلب', def: 'متوسط قيمة الأوردر الواحد: إجمالي المبيعات ÷ عدد الأوردرات. رفعه بيرفع قدرتك على دفع كوست أعلى.', ex: 'مبيعات 10,000 من 50 أوردر، يبقى AOV = 200 جنيه.' },
+            { en: 'LTV (Lifetime Value)', ar: 'القيمة العمرية للعميل', def: 'إجمالي ما بيصرفه العميل معاك طول علاقته بيك، مش أول أوردر بس. بيبرر كوست اكتساب أعلى أحيانًا.', ex: 'عميل بيطلب 6 مرات في السنة بـ200، قيمته السنوية 1200.' },
+            { en: 'Attribution', ar: 'إسناد النتائج', def: 'الطريقة اللي المنصة بتنسب بيها عملية شراء لإعلان معين، ومدتها ونافذتها بتختلف من منصة لمنصة.', ex: 'شراء بعد 3 أيام من الكليك اتنسب للإعلان بنافذة 7 أيام.' },
+            { en: 'Ad Set', ar: 'مجموعة الإعلانات', def: 'المستوى اللي في النص بين الكامبين والإعلان، وبيتحدد فيه الجمهور والميزانية أو الجدولة حسب الهيكل.', ex: 'أد سيت لجمهور القاهرة وآخر لجمهور الإسكندرية.' },
+            { en: 'Landing Page', ar: 'صفحة الهبوط', def: 'الصفحة اللي العميل بينزل عليها بعد الكليك، ومهمتها تحوله لعميل: عرض واضح وزر شراء سهل وثقة.', ex: 'صفحة منتج فيها السعر والصور وزر اطلب الآن.' }
+        ];
+        function glossaryTermsHtml(filter) {
+            const q = String(filter || '').trim().toLowerCase();
+            const list = GLOSSARY.filter(term => !q || (term.en + ' ' + term.ar + ' ' + term.def).toLowerCase().includes(q));
+            if (!list.length) return '<p class="text-brand-700" dir="rtl" lang="ar">مفيش مصطلح مطابق لبحثك — جرّب كلمة تانية.</p>';
+            return list.map(term => `<article class="kza-term" dir="rtl" lang="ar"><h3 dir="ltr" style="text-align:right">${term.en}</h3><p class="kza-term-ar">${term.ar}</p><p>${term.def}</p><p class="kza-term-ex">مثال: ${term.ex}</p></article>`).join('');
+        }
+        function renderGlossaryPage() {
+            document.getElementById('app').innerHTML = `<div dir="rtl" lang="ar">
+                <a href="#/" class="text-sm text-brand-700 hover:underline">← الرئيسية</a>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-brand-500 tracking-tight mt-4">قاموس المصطلحات</h1>
+                <p class="text-brand-700 leading-relaxed mt-3 mb-6">أهم مصطلحات الميديا باينج بالعربي البسيط، مع مثال صغير لكل مصطلح. ابحث بالإنجليزي أو العربي.</p>
+                <div class="kza-search-box mb-6"><input type="search" id="kza-glossary-search" placeholder="ابحث عن مصطلح... مثال: ROAS أو جمهور" autocomplete="off"></div>
+                <div class="kza-glossary-grid" id="kza-glossary-grid">${glossaryTermsHtml('')}</div>
+            </div>`;
+        }
+        function renderAdminStatsPage() {
+            document.getElementById('app').innerHTML = `<div dir="rtl" lang="ar" class="max-w-2xl mx-auto">
+                <h1 class="text-2xl font-extrabold text-brand-500 mb-3">إحصائيات المساعد</h1>
+                <p class="text-brand-700 mb-5">صفحة داخلية. دخّل رمز الإدارة عشان تعرض أعداد استخدام مساعد الدروس.</p>
+                <form class="kza-search-box" id="kza-admin-form">
+                    <input type="password" id="kza-admin-token" placeholder="رمز الإدارة" autocomplete="off">
+                    <button type="submit" class="kza-btn">عرض الإحصائيات</button>
+                </form>
+                <div id="kza-admin-results" class="mt-6" aria-live="polite"></div>
+            </div>`;
+        }
+        function toggleTheme() {
+            const dark = document.documentElement.classList.toggle('kza-dark');
+            try { localStorage.setItem(KZA_THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+            const btn = document.getElementById('theme-toggle');
+            if (btn) btn.textContent = dark ? 'نهاري' : 'ليلي';
+            return dark;
+        }
         function fmtChapterTime(sec) {
             const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
             return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
@@ -794,11 +1353,23 @@
             return `<section class="kza-card" dir="rtl" lang="ar"><h2>هتستفيد إيه</h2><ul class="kza-outcomes">${x.outcomes.map(o => `<li>${o}</li>`).join('')}</ul></section>`;
         }
         function extrasChaptersHtml(x, course) {
-            const vid = course.videos && course.videos[0] ? course.videos[0].id : '';
-            return `<section class="kza-card" dir="rtl" lang="ar"><h2>أقسام الدرس</h2><p class="kza-sub">دوس على أي قسم والفيديو هيروح لدقيقته على طول.</p><ol class="kza-chapters">${x.chapters.map((c, i) => `<li><button type="button" class="kza-chapter" data-start="${c.start}" data-video-id="${vid}"><span class="kza-ch-num">${i + 1}</span><span class="kza-ch-title">${c.title}</span><span class="kza-ch-time">${fmtChapterTime(c.start)}</span></button></li>`).join('')}</ol></section>`;
+            const fallback = course.videos && course.videos[0] ? course.videos[0].id : '';
+            let lastGroup = '';
+            const items = x.chapters.map((c, i) => {
+                const head = c.group && c.group !== lastGroup ? `<li class="kza-group-title">${c.group}</li>` : '';
+                lastGroup = c.group || lastGroup;
+                return head + `<li><button type="button" class="kza-chapter" data-start="${c.start}" data-video-id="${c.videoId || fallback}"><span class="kza-ch-num">${i + 1}</span><span class="kza-ch-title">${c.title}</span><span class="kza-ch-time">${fmtChapterTime(c.start)}</span></button></li>`;
+            }).join('');
+            return `<section class="kza-card" dir="rtl" lang="ar"><h2>أقسام الدرس</h2><p class="kza-sub">دوس على أي قسم والفيديو هيروح لدقيقته على طول.</p><ol class="kza-chapters">${items}</ol></section>`;
         }
         function extrasSummaryHtml(x) {
-            return `<section class="kza-card" dir="rtl" lang="ar"><h2>ملخص الدرس</h2><p class="kza-overview">${x.overview}</p>${x.chapters.map((c, i) => `<details class="kza-sum-item"><summary>${i + 1}. ${c.title} <span class="kza-ch-time">${fmtChapterTime(c.start)}</span></summary><p>${c.desc}</p></details>`).join('')}</section>`;
+            let lastGroup = '';
+            const items = x.chapters.map((c, i) => {
+                const head = c.group && c.group !== lastGroup ? `<h3 class="kza-group-title">${c.group}</h3>` : '';
+                lastGroup = c.group || lastGroup;
+                return head + `<details class="kza-sum-item"><summary>${i + 1}. ${c.title} <span class="kza-ch-time">${fmtChapterTime(c.start)}</span></summary><p>${c.desc}</p></details>`;
+            }).join('');
+            return `<section class="kza-card" dir="rtl" lang="ar"><h2>ملخص الدرس</h2><p class="kza-overview">${x.overview}</p>${items}</section>`;
         }
         function extrasQuizHtml(x, courseId) {
             return `<section class="kza-card" dir="rtl" lang="ar" id="kza-quiz"><h2>اختبر نفسك</h2><p class="kza-sub">5 أسئلة من الدرس، والتصحيح فوري.</p>${x.quiz.map((item, qi) => `<div class="kza-q" data-q="${qi}"><p class="kza-q-text">${qi + 1}. ${item.q}</p><div class="kza-opts">${item.options.map((o, oi) => `<button type="button" class="kza-opt" data-q="${qi}" data-opt="${oi}">${o}</button>`).join('')}</div><p class="kza-explain" hidden></p></div>`).join('')}<p class="kza-score" id="kza-score" hidden></p><button type="button" class="kza-retry" id="kza-retry" data-course="${courseId}" hidden>حاول تاني</button></section>`;
@@ -833,6 +1404,7 @@
                     </h1>`}
                 </div>
 
+                ${courseToolbarHtml(course)}
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <!-- Main Content -->
                     <div class="lg:col-span-2 space-y-8">
@@ -854,24 +1426,9 @@
                             </div>
                         </section>` : ''}
                         ${LESSON_EXTRAS[course.id] ? extrasChaptersHtml(LESSON_EXTRAS[course.id], course) : ''}
-                        ${course.id === 101 ? `
-<section class="kza-chat" dir="rtl" lang="ar" id="kza-chat">
-  <h2>اسأل عن الدرس</h2>
-  <p class="kza-sub">مساعد بيجاوب من محتوى الدرس ده بس — جرّب تسأله عن أي نقطة وقفت معاك.</p>
-  <div class="kza-log" id="kza-log" aria-live="polite"></div>
-  <div class="kza-starters" id="kza-starters">
-    <button type="button" class="kza-starter">إمتى أقفل الكامبين وإمتى أعمل سكيلينج؟</button>
-    <button type="button" class="kza-starter">إيه الفرق بين CBO و ABO في التيستنج؟</button>
-    <button type="button" class="kza-starter">ازاي أحسب البريك إيفن للمنتج؟</button>
-  </div>
-  <form class="kza-form" id="kza-form">
-    <input class="kza-input" id="kza-input" type="text" maxlength="500"
-           placeholder="اكتب سؤالك عن الدرس..." autocomplete="off">
-    <button class="kza-send" id="kza-send" type="submit">اسأل</button>
-  </form>
-</section>
-                        ` : ''}
+                        ${LESSON_EXTRAS[course.id] ? chatHtml(course) : ''}
                         ${LESSON_EXTRAS[course.id] ? extrasSummaryHtml(LESSON_EXTRAS[course.id]) + extrasQuizHtml(LESSON_EXTRAS[course.id], course.id) : ''}
+                        ${notesHtml(course)}
                         <section>
                             <h2 class="text-lg font-bold text-brand-500 mb-3">${t.intro_label}</h2>
                             <p class="text-brand-700 leading-relaxed">${course.description[currentLang]}</p>
@@ -920,10 +1477,17 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${recommendedCourses(course).map(renderCourseCard).join('')}</div>
                 </section>` : ''}
                 ${prevNextHtml(course)}
+                ${LESSON_EXTRAS[course.id] ? printSheetHtml(course, LESSON_EXTRAS[course.id]) : ''}
             `;
             document.getElementById('app').innerHTML = html;
             window.__kzaQuiz = { answered: {}, correct: 0 };
-            if (courseId === 101) initKunuzChat(courseId);
+            if (LESSON_EXTRAS[courseId]) initKunuzChat(courseId);
+            const courseParams = new URLSearchParams((window.location.hash.split('?')[1] || ''));
+            const tParam = parseInt(courseParams.get('t'), 10);
+            if (Number.isFinite(tParam)) {
+                const vidParam = courseParams.get('v') || (course.videos && course.videos[0] ? course.videos[0].id : '');
+                requestAnimationFrame(() => loadVideoAt(vidParam, tParam));
+            }
         }
 
         // --- COMPONENTS ---
@@ -931,7 +1495,7 @@
             const company = companyOf(course);
             return `
                 <a href="#/course/${course.id}" style="--company-color:${company.color}" class="company-card block p-5 bg-white rounded-xl transition-smooth card-hover">
-                    <span class="text-sm font-semibold company-accent">${t.level_label} ${course.levelId}</span>
+                    <span class="text-sm font-semibold company-accent">${t.level_label} ${course.levelId}</span>${isLessonComplete(course.id) ? '<span class="kza-done-badge">✓ مكتمل</span>' : ''}
                     <h3 class="mt-2 font-bold text-brand-500 text-lg mb-2">${course.title[currentLang]}</h3>
                     <p class="text-sm text-brand-700 line-clamp-2">${course.description[currentLang]}</p>
                     <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between gap-3 items-center">
@@ -998,7 +1562,7 @@
             const id = btn.dataset.videoId;
             const start = parseInt(btn.dataset.start, 10) || 0;
             if (!/^[A-Za-z0-9_-]{6,}$/.test(id)) return;
-            const box = document.querySelector('.video-embed');
+            const box = document.querySelector('.video-embed[data-video-id="' + id + '"]') || document.querySelector('.video-embed');
             if (!box) return;
             const iframe = document.createElement('iframe');
             iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&start=' + start;
@@ -1045,6 +1609,130 @@
                 score.textContent = 'نتيجتك: ' + window.__kzaQuiz.correct + ' من ' + x.quiz.length + (window.__kzaQuiz.correct === x.quiz.length ? ' — ممتاز، جاهز للدرس اللي بعده 🎉' : ' — راجع الأقسام اللي وقفت معاك وجرب تاني.');
                 score.hidden = false;
                 document.getElementById('kza-retry').hidden = false;
+                const rec = recordQuizScore(courseId, window.__kzaQuiz.correct, x.quiz.length);
+                score.textContent += ' أحسن نتيجة ليك: ' + rec.best + ' من ' + x.quiz.length + (rec.passed ? ' — والدرس اتعلّم كمكتمل ✓' : '');
+                const completeBtn = document.getElementById('kza-complete-btn');
+                if (completeBtn && isLessonComplete(courseId)) { completeBtn.textContent = '✓ خلصت الدرس ده'; completeBtn.classList.add('kza-btn-done'); }
+            }
+        });
+
+        // --- Academy upgrade events (progress, print, certificate, search, notes, admin, theme) ---
+        const KZA_API_BASE = 'https://kunuz-academy-chat.hady0mb.workers.dev';
+        document.addEventListener('click', event => {
+            if (event.target.closest('#theme-toggle')) { toggleTheme(); return; }
+            const completeBtn = event.target.closest('#kza-complete-btn');
+            if (completeBtn) {
+                const cid = parseInt(completeBtn.dataset.course, 10);
+                const done = setLessonComplete(cid, !isLessonComplete(cid));
+                completeBtn.textContent = done ? '✓ خلصت الدرس ده' : 'علّم الدرس كمكتمل';
+                completeBtn.classList.toggle('kza-btn-done', done);
+                return;
+            }
+            if (event.target.closest('#kza-print-btn')) {
+                document.body.classList.add('print-summary');
+                window.print();
+                return;
+            }
+            const certMake = event.target.closest('.kza-cert-make');
+            if (certMake) {
+                const section = certMake.closest('.kza-cert');
+                const nameInput = section.querySelector('.kza-cert-name');
+                const name = (nameInput.value || '').trim() || 'طالب أكاديمية كنوز';
+                const p = loadProgress(); p.certName = name; saveProgress(p);
+                document.querySelectorAll('.kza-cert-print-name').forEach(el => { el.textContent = name; });
+                const canvas = section.querySelector('.kza-cert-canvas');
+                let drawn = false;
+                try { drawn = drawCertificate(canvas, name); } catch (e) { drawn = false; }
+                const download = section.querySelector('.kza-cert-download');
+                if (drawn) {
+                    canvas.classList.add('kza-cert-shown');
+                    try { download.href = canvas.toDataURL('image/png'); download.hidden = false; } catch (e) { download.hidden = true; }
+                } else {
+                    canvas.classList.remove('kza-cert-shown');
+                    download.hidden = true;
+                }
+                return;
+            }
+            const certPrint = event.target.closest('.kza-cert-print');
+            if (certPrint) {
+                const section = certPrint.closest('.kza-cert');
+                const name = (section.querySelector('.kza-cert-name').value || '').trim();
+                if (name) document.querySelectorAll('.kza-cert-print-name').forEach(el => { el.textContent = name; });
+                document.body.classList.add('print-cert');
+                window.print();
+            }
+        });
+        window.addEventListener('afterprint', () => {
+            document.body.classList.remove('print-summary', 'print-cert');
+        });
+        let kzaNotesTimer = null;
+        document.addEventListener('input', event => {
+            if (event.target.id === 'kza-glossary-search') {
+                const grid = document.getElementById('kza-glossary-grid');
+                if (grid) grid.innerHTML = glossaryTermsHtml(event.target.value);
+                return;
+            }
+            if (event.target.id === 'kza-notes') {
+                const state = document.getElementById('kza-notes-state');
+                if (state) state.textContent = 'بيتحفظ...';
+                clearTimeout(kzaNotesTimer);
+                const cid = event.target.dataset.course, value = event.target.value;
+                kzaNotesTimer = setTimeout(() => {
+                    const notes = kzaStoreGet(KZA_NOTES_KEY) || {};
+                    notes[cid] = value;
+                    kzaStoreSet(KZA_NOTES_KEY, notes);
+                    const s = document.getElementById('kza-notes-state');
+                    if (s) s.textContent = 'اتحفظت ملاحظاتك ✓';
+                }, 400);
+            }
+        });
+        document.addEventListener('submit', async event => {
+            if (event.target.id === 'kza-ts-form') {
+                event.preventDefault();
+                const input = document.getElementById('kza-ts-input');
+                const box = document.getElementById('kza-ts-results');
+                const q = (input.value || '').trim();
+                if (!q || !box) return;
+                box.innerHTML = '<p class="text-brand-700">بندور في الدروس...</p>';
+                try {
+                    const res = await fetch(KZA_API_BASE + '/search?q=' + encodeURIComponent(q));
+                    const data = await res.json().catch(() => null);
+                    if (!res.ok || !Array.isArray(data)) throw new Error('search unavailable');
+                    if (!data.length) { box.innerHTML = '<p class="text-brand-700">مفيش نتائج مطابقة في الدروس — جرّب كلمة تانية.</p>'; return; }
+                    box.innerHTML = data.slice(0, 20).map(item => {
+                        const course = courses.find(c => c.id === Number(item.courseId));
+                        const title = (LESSON_EXTRAS[item.courseId] && LESSON_EXTRAS[item.courseId].arTitle) || (course ? course.title.ar : ('درس ' + item.courseId));
+                        const sec = Math.max(0, Math.floor(Number(item.timestampSeconds) || 0));
+                        const href = '#/course/' + encodeURIComponent(item.courseId) + '?t=' + sec + (item.videoId ? '&v=' + encodeURIComponent(item.videoId) : '');
+                        return `<a class="kza-ts-result" href="${href}"><strong>${escHtml(title)}</strong> <span class="kza-ch-time">${fmtChapterTime(sec)}</span><span class="kza-ts-snippet">${escHtml(item.snippet || '')}</span></a>`;
+                    }).join('');
+                } catch (e) {
+                    box.innerHTML = '<p class="text-brand-700">البحث في الدروس مش متاح دلوقتي — اتأكد من النت وحاول تاني بعد شوية.</p>';
+                }
+                return;
+            }
+            if (event.target.id === 'kza-admin-form') {
+                event.preventDefault();
+                const token = document.getElementById('kza-admin-token').value.trim();
+                const box = document.getElementById('kza-admin-results');
+                if (!token || !box) return;
+                box.innerHTML = '<p class="text-brand-700">بنجيب الإحصائيات...</p>';
+                try {
+                    const res = await fetch(KZA_API_BASE + '/stats?token=' + encodeURIComponent(token));
+                    const data = await res.json().catch(() => null);
+                    if (!res.ok || !data || typeof data !== 'object') throw new Error('stats unavailable');
+                    const rows = [];
+                    Object.entries(data).forEach(([key, value]) => {
+                        if (value && typeof value === 'object' && !Array.isArray(value)) {
+                            Object.entries(value).forEach(([sub, v]) => rows.push([key + ' — ' + sub, v]));
+                        } else rows.push([key, Array.isArray(value) ? value.length : value]);
+                    });
+                    box.innerHTML = rows.length
+                        ? '<div class="kza-admin-table-wrap"><table class="kza-admin-table"><thead><tr><th>المؤشر</th><th>العدد</th></tr></thead><tbody>' + rows.map(r => `<tr><td>${escHtml(r[0])}</td><td>${escHtml(r[1])}</td></tr>`).join('') + '</tbody></table></div>'
+                        : '<p class="text-brand-700">لسه مفيش إحصائيات متسجلة.</p>';
+                } catch (e) {
+                    box.innerHTML = '<p class="text-brand-700">الإحصائيات غير متاحة دلوقتي — اتأكد من رمز الإدارة وحاول تاني.</p>';
+                }
             }
         });
 
@@ -1080,7 +1768,7 @@
         render();
     </script>
 <script>
-  // ---- Config: paste the deployed Worker URL here ----
+  // ---- Config: deployed Worker URL ----
   const KZA_WORKER_URL = 'https://kunuz-academy-chat.hady0mb.workers.dev';
 
   // Call after the course page HTML is in the DOM (SPA re-renders wipe it).
@@ -1090,9 +1778,42 @@
     const input = document.getElementById('kza-input');
     const send = document.getElementById('kza-send');
     const starters = document.getElementById('kza-starters');
+    const quizModeBar = document.getElementById('kza-quizmode');
     if (!log || !form || form.dataset.kzaBound) return;
     form.dataset.kzaBound = '1';
     const history = []; // [{role:'user'|'model', text}]
+    let awaitingQuizAnswer = false;
+
+    function setQuizMode(on) {
+      awaitingQuizAnswer = on;
+      if (quizModeBar) quizModeBar.hidden = !on;
+      input.placeholder = on ? 'اكتب إجابتك على سؤال المساعد...' : 'اكتب سؤالك عن الدرس...';
+    }
+
+    const SPEAKER_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
+
+    function addSpeakButton(text) {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return null;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'kza-speak';
+      btn.innerHTML = SPEAKER_SVG + '<span>اسمع الإجابة</span>';
+      let speaking = false;
+      btn.addEventListener('click', () => {
+        if (speaking) { window.speechSynthesis.cancel(); return; }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ar-EG';
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const arabic = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+        if (arabic) utter.voice = arabic;
+        utter.onend = utter.onerror = () => { speaking = false; btn.classList.remove('kza-speaking'); };
+        speaking = true;
+        btn.classList.add('kza-speaking');
+        window.speechSynthesis.speak(utter);
+      });
+      return btn;
+    }
 
     function addMsg(text, cls) {
       const div = document.createElement('div');
@@ -1103,7 +1824,7 @@
       return div;
     }
 
-function formatTs(totalSeconds) {
+    function formatTs(totalSeconds) {
       const s = Math.max(0, Math.floor(totalSeconds));
       const h = Math.floor(s / 3600);
       const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
@@ -1111,13 +1832,28 @@ function formatTs(totalSeconds) {
       return h > 0 ? h + ':' + m + ':' + sec : m + ':' + sec;
     }
 
-    // Timestamp link + follow-up question chips under a bot answer.
-    function addExtras(data) {
+    function courseTitle(id) {
+      try {
+        if (typeof LESSON_EXTRAS !== 'undefined' && LESSON_EXTRAS[id]) return LESSON_EXTRAS[id].arTitle;
+        if (typeof courses !== 'undefined') {
+          const c = courses.find(item => item.id === Number(id));
+          if (c) return c.title.ar;
+        }
+      } catch (e) {}
+      return 'درس ' + id;
+    }
+
+    // Voice button + timestamp link + cross-course chip + follow-up chips under a bot answer.
+    function addExtras(data, answerText) {
       const hasTs = Number.isFinite(data.timestampSeconds) && data.videoId;
       const followups = Array.isArray(data.followups) ? data.followups.filter(Boolean) : [];
-      if (!hasTs && !followups.length) return;
+      const target = Number(data.targetCourseId);
+      const hasTarget = Number.isFinite(target) && target > 0 && target !== Number(courseId);
+      const speakBtn = addSpeakButton(answerText);
+      if (!hasTs && !followups.length && !hasTarget && !speakBtn) return;
       const wrap = document.createElement('div');
       wrap.className = 'kza-extras';
+      if (speakBtn) wrap.appendChild(speakBtn);
       if (hasTs) {
         const a = document.createElement('a');
         a.className = 'kza-ts-link';
@@ -1128,6 +1864,13 @@ function formatTs(totalSeconds) {
         a.textContent = 'شوف الشرح عند الدقيقة ' + formatTs(data.timestampSeconds);
         wrap.appendChild(a);
       }
+      if (hasTarget) {
+        const chip = document.createElement('a');
+        chip.className = 'kza-course-chip';
+        chip.href = '#/course/' + target;
+        chip.textContent = 'روح لدرس ' + courseTitle(target) + ' ←';
+        wrap.appendChild(chip);
+      }
       if (followups.length) {
         const row = document.createElement('div');
         row.className = 'kza-followups';
@@ -1136,7 +1879,7 @@ function formatTs(totalSeconds) {
           btn.type = 'button';
           btn.className = 'kza-followup';
           btn.textContent = q;
-          btn.addEventListener('click', () => ask(q));
+          btn.addEventListener('click', () => { setQuizMode(false); ask(q); });
           row.appendChild(btn);
         }
         wrap.appendChild(row);
@@ -1145,30 +1888,35 @@ function formatTs(totalSeconds) {
       log.scrollTop = log.scrollHeight;
     }
 
-    async function ask(question) {
+    async function ask(question, mode) {
       addMsg(question, 'kza-user');
-      starters.style.display = 'none';
+      if (starters) starters.style.display = 'none';
       const typing = addMsg('بيفكر...', 'kza-typing');
       send.disabled = true;
       try {
+        const payload = { courseId, question, history };
+        if (mode) payload.mode = mode;
         const res = await fetch(KZA_WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ courseId, question, history }),
+          body: JSON.stringify(payload),
         });
         const data = await res.json().catch(() => ({}));
         typing.remove();
         if (!res.ok || !data.answer) {
           addMsg(data.error || 'حصلت مشكلة — حاول تاني بعد شوية.', 'kza-error');
+          if (mode === 'quiz') setQuizMode(false);
           return;
         }
         addMsg(data.answer, 'kza-bot');
-        addExtras(data);
+        addExtras(data, data.answer);
         history.push({ role: 'user', text: question }, { role: 'model', text: data.answer });
         if (history.length > 12) history.splice(0, history.length - 12);
+        if (mode === 'quiz') setQuizMode(true);
       } catch {
         typing.remove();
         addMsg('مش قادر أوصل للمساعد دلوقتي — اتأكد من النت وحاول تاني.', 'kza-error');
+        if (mode === 'quiz') setQuizMode(false);
       } finally {
         send.disabled = false;
         input.focus();
@@ -1180,11 +1928,24 @@ function formatTs(totalSeconds) {
       const q = input.value.trim();
       if (!q) return;
       input.value = '';
-      ask(q);
+      if (awaitingQuizAnswer) {
+        setQuizMode(false);
+        ask(q, 'quiz-answer');
+      } else {
+        ask(q);
+      }
     });
-    starters.addEventListener('click', (e) => {
+    if (starters) starters.addEventListener('click', (e) => {
+      if (e.target.closest('#kza-quizme')) { ask('اختبرني', 'quiz'); return; }
       const btn = e.target.closest('.kza-starter');
-      if (btn) ask(btn.textContent.trim());
+      if (btn) { setQuizMode(false); ask(btn.textContent.trim()); }
+    });
+    if (quizModeBar) quizModeBar.addEventListener('click', (e) => {
+      if (e.target.closest('#kza-quiz-cancel')) {
+        setQuizMode(false);
+        addMsg('تمام، رجعنا للأسئلة العادية. اسألني عن أي نقطة في الدرس.', 'kza-bot');
+        input.focus();
+      }
     });
   }
 </script>
