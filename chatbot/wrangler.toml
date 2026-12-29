@@ -1,0 +1,16 @@
+name = "kunuz-academy-chat"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Secrets (never vars, never committed):
+#   wrangler secret put GEMINI_API_KEY   # required
+#   wrangler secret put ADMIN_TOKEN      # optional, enables GET /stats
+
+# Optional anonymous-stats KV namespace. Before deploying with this binding,
+# create the namespace and paste the printed id below:
+#   wrangler kv namespace create kunuz-academy-stats
+# Until then either fill the id or comment this block out — the Worker runs
+# fine with no STATS binding (stats simply stay off).
+[[kv_namespaces]]
+binding = "STATS"
+# id set after KV creation
