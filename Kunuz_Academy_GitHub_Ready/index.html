@@ -51,6 +51,45 @@
   .kza-chat .kza-followups { display:flex; flex-wrap:wrap; gap:0.5rem; }
   .kza-chat .kza-followup { border:1px solid #fdba74; color:#9a3412; background:#fff7ed; border-radius:9999px; padding:0.35rem 0.85rem; font-size:0.85rem; cursor:pointer; font-family:inherit; }
   .kza-chat .kza-followup:hover { background:#ffedd5; }
+.kza-card { background:#fff; border:1px solid #e2e8f0; border-radius:0.75rem; padding:1.5rem; }
+  .kza-card h2 { font-size:1.125rem; font-weight:700; color:#0b1220; margin:0 0 0.75rem; }
+  .kza-card .kza-sub { color:#64748b; font-size:0.875rem; margin:-0.5rem 0 1rem; }
+  .kza-outcomes { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:0.5rem; }
+  @media (min-width:640px){ .kza-outcomes{ grid-template-columns:1fr 1fr; } }
+  .kza-outcomes li { background:#fff7ed; border:1px solid #fed7aa; color:#1e293b; border-radius:0.65rem; padding:0.6rem 0.85rem; font-size:0.92rem; line-height:1.6; }
+  .kza-chapters { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+  .kza-chapters li { border-bottom:1px solid #f1f5f9; }
+  .kza-chapters li:last-child { border-bottom:0; }
+  .kza-chapter { display:flex; align-items:center; gap:0.75rem; width:100%; background:none; border:0; padding:0.65rem 0.25rem; cursor:pointer; font-family:inherit; text-align:right; }
+  .kza-chapter:hover .kza-ch-title { color:#ea580c; }
+  .kza-ch-num { flex:none; width:1.7rem; height:1.7rem; border-radius:9999px; background:#0b1220; color:#fff; font-size:0.8rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .kza-ch-title { flex:1; font-weight:600; color:#0b1220; font-size:0.95rem; }
+  .kza-ch-time { flex:none; color:#9a3412; background:#fff7ed; border:1px solid #fed7aa; border-radius:9999px; padding:0.1rem 0.6rem; font-size:0.8rem; font-weight:600; direction:ltr; }
+  .kza-overview { color:#334155; line-height:1.9; margin:0 0 1rem; }
+  .kza-sum-item { border-bottom:1px solid #f1f5f9; padding:0.6rem 0; }
+  .kza-sum-item:last-child { border-bottom:0; }
+  .kza-sum-item summary { cursor:pointer; font-weight:600; color:#0b1220; font-size:0.95rem; }
+  .kza-sum-item summary .kza-ch-time { margin-inline-start:0.5rem; }
+  .kza-sum-item p { color:#475569; line-height:1.85; margin:0.5rem 0 0.25rem; font-size:0.93rem; }
+  .kza-q { margin-bottom:1.25rem; }
+  .kza-q-text { font-weight:700; color:#0b1220; margin:0 0 0.6rem; line-height:1.7; }
+  .kza-opts { display:flex; flex-direction:column; gap:0.5rem; }
+  .kza-opt { text-align:right; background:#f8fafc; border:1px solid #cbd5e1; border-radius:0.65rem; padding:0.65rem 0.9rem; cursor:pointer; font-family:inherit; font-size:0.93rem; color:#1e293b; }
+  .kza-opt:hover:not(:disabled) { border-color:#f97316; background:#fff7ed; }
+  .kza-opt:disabled { cursor:default; opacity:0.85; }
+  .kza-opt.kza-right { background:#f0fdf4; border-color:#22c55e; color:#166534; font-weight:700; opacity:1; }
+  .kza-opt.kza-wrong { background:#fef2f2; border-color:#ef4444; color:#991b1b; font-weight:700; opacity:1; }
+  .kza-explain { margin:0.6rem 0 0; color:#475569; line-height:1.8; font-size:0.92rem; background:#f8fafc; border-radius:0.65rem; padding:0.6rem 0.85rem; }
+  .kza-score { font-weight:800; color:#0b1220; font-size:1.05rem; margin:1rem 0 0.5rem; }
+  .kza-retry { background:#f97316; color:#fff; border:0; border-radius:0.65rem; padding:0.6rem 1.3rem; font-weight:700; cursor:pointer; font-family:inherit; }
+  .kza-retry:hover { background:#ea580c; }
+  .kza-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; }
+  .kza-nav-link { flex:1; max-width:48%; background:#fff; border:1px solid #e2e8f0; border-radius:0.75rem; padding:1rem 1.25rem; text-decoration:none; display:flex; flex-direction:column; gap:0.25rem; }
+  .kza-nav-link:hover { border-color:#fdba74; }
+  .kza-nav-link span { font-size:0.8rem; color:#9a3412; font-weight:700; }
+  .kza-nav-link strong { color:#0b1220; }
+  .kza-nav-next { text-align:end; margin-inline-start:auto; }
+
         .company-awaed { color: #0f766e; font-weight: 700; }
         .company-card { border: 1px solid var(--company-color, #e2e8f0); border-inline-start: 5px solid var(--company-color, #e2e8f0); }
         .company-accent { color: var(--company-color, #0f172a); }
@@ -692,6 +731,88 @@
             document.getElementById('app').innerHTML = html;
         }
 
+
+        // --- LESSON EXTRAS (data-driven; add a course id here to enable) ---
+        const LESSON_EXTRAS = {
+            101: {
+                arTitle: "أساسيات الميديا باينج",
+                arDesc: "كورس تأسيسي كامل في إعلانات ميتا للمبتدئين: من فهم المنتج والجمهور، لإعداد الحساب والتراكينج، لبناء الكامبينز والتيستنج، لقراءة الأرقام والسكيلينج والبريك إيفن — برودماب واحدة مترابطة.",
+                outcomes: [
+                    "منظومة مترابطة من فهم المنتج لحد قرار الإيقاف أو السكيلينج",
+                    "الكريتيف هو الاستهداف الفعلي — الاهتمامات مش أساس البداية",
+                    "قاعدة الـ5 أوردرات: ما تقفلش كامبين بسرعة قبلها",
+                    "أرقام استرشادية للفاشون: CTR فوق 1% وكليك أقل من 7 جنيه",
+                    "تيستنج عادل بمتغير واحد و1–3 إعلانات في الأد سيت",
+                    "سكيلينج آمن بزيادة 20–30% وقرارات مربوطة بالبريك إيفن"
+                ],
+                overview: "كورس تأسيسي كامل في إعلانات ميتا للمبتدئين، ماشي برودماب واحدة مترابطة: من فهم دورك والجمهور والمنتج، لإعداد الحساب والتراكينج، لبناء الكامبينز والتيستنج، لقراءة الأرقام والأوبتمايزيشن والسكيلينج، وينتهي بالبريك إيفن والميديا بلان. رسالته الأساسية: الفرق بين المبتدئ والميد-ليفل مش عدد الكورسات، لكن الفهم واتخاذ القرار بناءً على داتا. التركيز على الإي-كوميرس والبراندات اللي بتبيع من ويب سايت (خصوصًا شوبيفاي) في السوق المصري.",
+                chapters: [
+                    { title: "مسؤوليات الميديا باير", start: 497, desc: "إنت «مقدم قيمة» مش مجرد معلن. قبل أي إعلان: إيه المشكلة اللي بحلها؟ مين العميل؟ ليه يشتري مني؟ إزاي أوصّله؟ والإقناع بالكريتيف أهم من الاستهداف بالاهتمامات." },
+                    { title: "أنواع الجمهور", start: 598, desc: "بارد، دافئ (تفاعل)، «إن-ماركت» (شاف منتج/ضاف للسلة/بدأ تشيك أوت)، ساخن (اشترى)، وعميل متكرر — مع تقسيم RFM في شوبيفاي وتصدير القوائم لعمل Custom Audiences." },
+                    { title: "تحليل فجوة المنتج", start: 806, desc: "6 خطوات لميزتك التنافسية: افهم العميل ونقاط ألمه، حلل حلول المنافسين، اكتشف الناقص في السوق، اختبره كزاوية إعلانية، وحدد موقع منتجك." },
+                    { title: "قائمة أولويات العميل", start: 1010, desc: "رفع منتجك في أولويات العميل بيتم بحاجتين: قيمة واضحة (ثقة وسوشيال بروف) وسعر مدروس يسهّل الشراء، مش تسعير عشوائي." },
+                    { title: "الزوايا والكريتيف", start: 1181, desc: "UGC بوشوش غير معروفة، لايف ستايل، إعلان مصغر، نص على الفيديو، عرض المنتج والتغليف؛ ونظام الكريتيف: زاوية ← هوك ← فيجوال ← رسالة ← فورمات." },
+                    { title: "Demand vs Best Seller", start: 1577, desc: "منتج عليه طلب فعلي (بيخلص وبيتعمله ريستوك متكرر) غير أفضل منتج عندك مقارنة بالباقي — الخلط بينهم فخ في قرارات الستوك." },
+                    { title: "الخوارزمية والمزاد", start: 1743, desc: "الظهور مش لمن يدفع أكتر؛ القيمة الكلية = العرض + التفاعل المتوقع + تجربة المستخدم، وجودة الإعلان بتحدد الـCPM اللي بتتحاسب عليه." },
+                    { title: "اتجاه الكريتيف", start: 1946, desc: "دراسة المنافسين في Ad Library والتركيز على أقدم إعلانات شغالة (الخاسر بيقف خلال 3–5 أيام، فالمستمر غالبًا رابح) وتجميع الزوايا الرابحة في Content Direction." },
+                    { title: "Business Manager عمليًا", start: 2147, desc: "إنشاء البورتفوليو، People مقابل Partner، الصلاحيات، حساب إعلاني بالجنيه وتوقيت القاهرة، والدفع بفوري (14% ضريبة) بدل الفيزا (نحو 24%)." },
+                    { title: "إزاي الذكاء الاصطناعي بيفكر", start: 2897, desc: "البيانات (Dataset/بيكسل) بتغذي نموذجًا بيتنبأ بمين هيشتري. الأحداث والباراميترز، ودور Conversions API بعد iOS 14.5، وأهمية الفيد والكتالوج في التنبؤ." },
+                    { title: "إعداد التراكينج", start: 3698, desc: "ربط البيكسل بشوبيفاي خطوة بخطوة، Maximum لمشاركة البيانات للبراندات الصغيرة وEnhanced للكبيرة، والتحقق بـPixel Helper وترافيك تجريبي." },
+                    { title: "الكتالوج والديناميك أدز", start: 4153, desc: "عرض المنتج المناسب لكل عميل بسعره تلقائيًا، تحديث لحظي، وقوة خاصة في الريتارجتنج والمنتجات الكتير." },
+                    { title: "هيكل الجمهور", start: 4619, desc: "Custom Audiences حسب الحدث والأيام (14–180)، Lookalike وSaved Audience، وتقسيم Engaged وExisting Customers لمعرفة تكلفة العميل الجديد من المتكرر." },
+                    { title: "هيكل الكامبين", start: 5184, desc: "الأهداف الستة، Upper/Lower Funnel، المستويات التلاتة، CBO مقابل ABO، وإعدادات الأد سيت والإعلان (استهداف واسع بلا اهتمامات في البداية)." },
+                    { title: "التيستنج", start: 6515, desc: "متغير واحد في المرة وثبّت الباقي. هياكل حسب الميزانية: CBO مع Minimum Spend Limit، ABO بإعلان واحد أو إعلانات متعددة؛ والكتالوج أولًا لو أكتر من 5 منتجات." },
+                    { title: "قراءة الأرقام", start: 7312, desc: "Outbound CTR وCPC لقوة الكريتيف، Conversion Rate للجمهور والموقع، وCPA وROAS وAOV وCPM والفريكونسي — بأمثلة حية من حسابات براندات." },
+                    { title: "أوبتمايزيشن وسكيلينج لايف", start: 8573, desc: "ما تحكمش من بره، انزل مستوى بمستوى؛ خفض ميزانية 20–30% كفرصة قبل الإيقاف والحكم بعد 3 أيام؛ سكيلينج Vertical وHorizontal وCBO Scale." },
+                    { title: "البريك إيفن والميديا بلان", start: 9221, desc: "حساب أقصى CPA وأدنى ROAS لكل منتج بشيت جاهز (تكلفة، شحن، تغليف، رسوم دفع، مصاريف ثابتة، مرتجعات، عمولة)، ثم ميديا بلان شهرية." }
+                ],
+                quiz: [
+                    { q: "كامبين جابت 3 أوردرات بس ولسه في أول أيامها، تعمل إيه؟",
+                      options: ["أقفلها فورًا عشان النتائج ضعيفة", "أسيبها تكمل — قاعدة الدرس ما تحكمش قبل 5 أوردرات", "أضاعف الميزانية عشان أسرّع النتائج"],
+                      correct: 1, explain: "قاعدة الـ5 أوردرات: ما تقفلش كامبين جايبة أقل من 5 أوردرات بسرعة؛ النموذج لسه بيتعلم وبيجمع داتا." },
+                    { q: "حسب أرقام الفاشون الاسترشادية في الدرس، Outbound CTR الكويس يبدأ من كام؟",
+                      options: ["فوق 0.2%", "فوق 5%", "فوق 1%"],
+                      correct: 2, explain: "الدرس بيقول للفاشون: Outbound CTR فوق 1%، وكليك خارجي أقل من 7 جنيه، وConversion Rate فوق 1% — أرقام استرشادية مش قواعد قفل لوحدها." },
+                    { q: "عندك كامبين رابحة وعايز تعمل سكيلينج، الزيادة الآمنة في الميزانية كام؟",
+                      options: ["مضاعفة الميزانية مرة واحدة", "زيادة 20–30% في المرة", "زيادة 5% كل أسبوع بس"],
+                      correct: 1, explain: "سكيلينج آمن بزيادة 20–30% في المرة، مش مضاعفة؛ الزيادة كل ساعة للعروض بس." },
+                    { q: "إيه قاعدة التيستنج الأساسية في الدرس؟",
+                      options: ["متغير واحد في المرة وثبّت الباقي", "غيّر كل حاجة مرة واحدة عشان توفر وقت", "اختبر 10 إعلانات في الأد سيت الواحد"],
+                      correct: 0, explain: "تيستنج عادل: متغير واحد في المرة، و1–3 إعلانات بس في الأد سيت عشان الصرف ما يظلمش كريتيف." },
+                    { q: "قبل ما تصرف على أي منتج، البريك إيفن بيحسبلك إيه؟",
+                      options: ["أقصى CPA وأدنى ROAS تقدر تتحملهم", "أفضل وقت للنشر في اليوم", "عدد المنافسين في السوق"],
+                      correct: 0, explain: "البريك إيفن بيحسب أقصى CPA وأدنى ROAS لكل منتج بعد التكلفة والشحن والتغليف والمرتجعات، وقراراتك بتتقارن بيه." }
+                ]
+            }
+        };
+
+        function fmtChapterTime(sec) {
+            const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+            return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+        function extrasOutcomesHtml(x) {
+            return `<section class="kza-card" dir="rtl" lang="ar"><h2>هتستفيد إيه</h2><ul class="kza-outcomes">${x.outcomes.map(o => `<li>${o}</li>`).join('')}</ul></section>`;
+        }
+        function extrasChaptersHtml(x, course) {
+            const vid = course.videos && course.videos[0] ? course.videos[0].id : '';
+            return `<section class="kza-card" dir="rtl" lang="ar"><h2>أقسام الدرس</h2><p class="kza-sub">دوس على أي قسم والفيديو هيروح لدقيقته على طول.</p><ol class="kza-chapters">${x.chapters.map((c, i) => `<li><button type="button" class="kza-chapter" data-start="${c.start}" data-video-id="${vid}"><span class="kza-ch-num">${i + 1}</span><span class="kza-ch-title">${c.title}</span><span class="kza-ch-time">${fmtChapterTime(c.start)}</span></button></li>`).join('')}</ol></section>`;
+        }
+        function extrasSummaryHtml(x) {
+            return `<section class="kza-card" dir="rtl" lang="ar"><h2>ملخص الدرس</h2><p class="kza-overview">${x.overview}</p>${x.chapters.map((c, i) => `<details class="kza-sum-item"><summary>${i + 1}. ${c.title} <span class="kza-ch-time">${fmtChapterTime(c.start)}</span></summary><p>${c.desc}</p></details>`).join('')}</section>`;
+        }
+        function extrasQuizHtml(x, courseId) {
+            return `<section class="kza-card" dir="rtl" lang="ar" id="kza-quiz"><h2>اختبر نفسك</h2><p class="kza-sub">5 أسئلة من الدرس، والتصحيح فوري.</p>${x.quiz.map((item, qi) => `<div class="kza-q" data-q="${qi}"><p class="kza-q-text">${qi + 1}. ${item.q}</p><div class="kza-opts">${item.options.map((o, oi) => `<button type="button" class="kza-opt" data-q="${qi}" data-opt="${oi}">${o}</button>`).join('')}</div><p class="kza-explain" hidden></p></div>`).join('')}<p class="kza-score" id="kza-score" hidden></p><button type="button" class="kza-retry" id="kza-retry" data-course="${courseId}" hidden>حاول تاني</button></section>`;
+        }
+        function prevNextHtml(course) {
+            const sibs = courses.filter(c => c.levelId === course.levelId).sort((a, b) => a.id - b.id);
+            const idx = sibs.findIndex(c => c.id === course.id);
+            const prev = idx > 0 ? sibs[idx - 1] : null;
+            const next = idx >= 0 && idx < sibs.length - 1 ? sibs[idx + 1] : null;
+            if (!prev && !next) return '';
+            const ar = currentLang === 'ar';
+            return `<nav class="kza-nav">${prev ? `<a class="kza-nav-link" href="#/course/${prev.id}"><span>${ar ? 'الدرس اللي قبله' : 'Previous lesson'}</span><strong>${prev.title[currentLang]}</strong></a>` : '<span></span>'}${next ? `<a class="kza-nav-link kza-nav-next" href="#/course/${next.id}"><span>${ar ? 'الدرس اللي بعده' : 'Next lesson'}</span><strong>${next.title[currentLang]}</strong></a>` : '<span></span>'}</nav>`;
+        }
+
         function renderCoursePage(courseId) {
             const course = courses.find(c => c.id === courseId);
             if (!course) return renderHomePage();
@@ -701,14 +822,21 @@
                 <div class="mb-8">
                     <a href="#/level/${level.id}" class="text-sm text-brand-700 hover:text-brand-500 mb-4 inline-block">← ${level.title[currentLang]}</a>
                     <span class="block text-sm font-medium text-brand-800 mb-1">${t.level_label} ${level.id}</span>
+                    ${LESSON_EXTRAS[course.id] ? `
+                    <div dir="rtl" lang="ar">
+                        <h1 class="text-3xl md:text-4xl font-extrabold text-brand-500 tracking-tight">${LESSON_EXTRAS[course.id].arTitle}</h1>
+                        <p class="text-sm text-brand-700 mt-1" dir="ltr" style="text-align:right">${course.title.en}</p>
+                        <p class="text-brand-700 leading-relaxed mt-3">${LESSON_EXTRAS[course.id].arDesc}</p>
+                    </div>` : `
                     <h1 class="text-3xl md:text-4xl font-extrabold text-brand-500 tracking-tight">
                         ${course.title[currentLang]}
-                    </h1>
+                    </h1>`}
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <!-- Main Content -->
                     <div class="lg:col-span-2 space-y-8">
+                        ${LESSON_EXTRAS[course.id] ? extrasOutcomesHtml(LESSON_EXTRAS[course.id]) : ''}
                         ${course.videos && course.videos.length ? `
                         <section class="bg-white p-6 rounded-xl border border-brand-100">
                             <h2 class="text-lg font-bold text-brand-500 mb-4">${t.watch_lesson}</h2>
@@ -725,6 +853,7 @@
                                 </div>`).join('')}
                             </div>
                         </section>` : ''}
+                        ${LESSON_EXTRAS[course.id] ? extrasChaptersHtml(LESSON_EXTRAS[course.id], course) : ''}
                         ${course.id === 101 ? `
 <section class="kza-chat" dir="rtl" lang="ar" id="kza-chat">
   <h2>اسأل عن الدرس</h2>
@@ -742,6 +871,7 @@
   </form>
 </section>
                         ` : ''}
+                        ${LESSON_EXTRAS[course.id] ? extrasSummaryHtml(LESSON_EXTRAS[course.id]) + extrasQuizHtml(LESSON_EXTRAS[course.id], course.id) : ''}
                         <section>
                             <h2 class="text-lg font-bold text-brand-500 mb-3">${t.intro_label}</h2>
                             <p class="text-brand-700 leading-relaxed">${course.description[currentLang]}</p>
@@ -789,8 +919,10 @@
                     <h2 class="text-xl font-bold text-brand-500 mb-6">${t.recommendations}</h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${recommendedCourses(course).map(renderCourseCard).join('')}</div>
                 </section>` : ''}
+                ${prevNextHtml(course)}
             `;
             document.getElementById('app').innerHTML = html;
+            window.__kzaQuiz = { answered: {}, correct: 0 };
             if (courseId === 101) initKunuzChat(courseId);
         }
 
@@ -857,6 +989,63 @@
             iframe.referrerPolicy = 'strict-origin-when-cross-origin';
             facade.replaceChildren(iframe);
             facade.classList.remove('video-facade');
+        });
+
+        // Chapter index: jump the embedded player to the chapter second.
+        document.addEventListener('click', event => {
+            const btn = event.target.closest('.kza-chapter');
+            if (!btn) return;
+            const id = btn.dataset.videoId;
+            const start = parseInt(btn.dataset.start, 10) || 0;
+            if (!/^[A-Za-z0-9_-]{6,}$/.test(id)) return;
+            const box = document.querySelector('.video-embed');
+            if (!box) return;
+            const iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&start=' + start;
+            iframe.title = btn.textContent.trim();
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.allowFullscreen = true;
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            box.replaceChildren(iframe);
+            box.classList.remove('video-facade');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Practice quiz: instant feedback + score.
+        document.addEventListener('click', event => {
+            const retry = event.target.closest('#kza-retry');
+            if (retry) {
+                const cid = parseInt(retry.dataset.course, 10);
+                const x = LESSON_EXTRAS[cid];
+                const sec = document.getElementById('kza-quiz');
+                if (x && sec) { window.__kzaQuiz = { answered: {}, correct: 0 }; sec.outerHTML = extrasQuizHtml(x, cid); }
+                return;
+            }
+            const opt = event.target.closest('.kza-opt');
+            if (!opt || opt.disabled) return;
+            const courseId = parseInt((location.hash.match(/course\/(\d+)/) || [])[1], 10);
+            const x = LESSON_EXTRAS[courseId];
+            if (!x) return;
+            const qi = parseInt(opt.dataset.q, 10), oi = parseInt(opt.dataset.opt, 10);
+            const item = x.quiz[qi];
+            if (!item || window.__kzaQuiz.answered[qi]) return;
+            window.__kzaQuiz.answered[qi] = true;
+            const qBox = opt.closest('.kza-q');
+            qBox.querySelectorAll('.kza-opt').forEach(b => {
+                b.disabled = true;
+                if (parseInt(b.dataset.opt, 10) === item.correct) b.classList.add('kza-right');
+            });
+            if (oi === item.correct) { window.__kzaQuiz.correct++; }
+            else { opt.classList.add('kza-wrong'); }
+            const ex = qBox.querySelector('.kza-explain');
+            ex.textContent = (oi === item.correct ? 'صح ✅ ' : 'غلط ❌ الإجابة الصح: ' + item.options[item.correct] + '. ') + item.explain;
+            ex.hidden = false;
+            if (Object.keys(window.__kzaQuiz.answered).length === x.quiz.length) {
+                const score = document.getElementById('kza-score');
+                score.textContent = 'نتيجتك: ' + window.__kzaQuiz.correct + ' من ' + x.quiz.length + (window.__kzaQuiz.correct === x.quiz.length ? ' — ممتاز، جاهز للدرس اللي بعده 🎉' : ' — راجع الأقسام اللي وقفت معاك وجرب تاني.');
+                score.hidden = false;
+                document.getElementById('kza-retry').hidden = false;
+            }
         });
 
         // Global search remains available across every route.
