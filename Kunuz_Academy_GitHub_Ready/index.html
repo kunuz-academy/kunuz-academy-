@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -260,6 +260,73 @@
             .kza-cert { padding:1.1rem; }
             .kza-toolbar .kza-btn { flex:1; }
         }
+
+        /* --- UX audit improvements --- */
+        html, body { overflow-x: clip; }
+        img, iframe, canvas, video { max-width:100%; }
+        #app, #app > *, .kza-card, .kza-chat, .kza-term, .kza-road-step, .kza-session-body, .kza-ch-title { min-width:0; }
+        .kza-ch-title, .kza-session-title, .kza-q-text, .kza-opt, .kza-pl-opt { overflow-wrap:anywhere; }
+        .kza-roadmap { grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); }
+        .kza-glossary-grid { grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); }
+        .kza-plan-form { grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); }
+        .kza-hero-trust { display:flex; flex-wrap:wrap; gap:0.5rem 1.25rem; justify-content:center; margin-top:1.1rem; color:#cbd5e1; font-size:0.9rem; font-weight:600; }
+        .kza-hero-btn-main { font-size:1.08rem; padding:0.95rem 2.2rem; box-shadow:0 12px 28px -10px rgba(249,115,22,0.75); }
+        .kza-continue-card { border-color:#fdba74; background:linear-gradient(135deg,#fff7ed,#ffffff); }
+        .kza-lessons-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:0.9rem; }
+        .kza-lesson-card { display:flex; flex-direction:column; gap:0.45rem; background:#fff; border:1px solid #e2e8f0; border-radius:0.85rem; padding:1.1rem; text-decoration:none; }
+        .kza-lesson-card:hover { border-color:#fdba74; }
+        .kza-lesson-num { width:2rem; height:2rem; border-radius:9999px; background:#0b1220; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
+        .kza-lesson-card.kza-lesson-next { border-color:#f97316; box-shadow:0 10px 24px -14px rgba(249,115,22,0.65); }
+        .kza-lesson-card.kza-lesson-next .kza-lesson-num { background:#f97316; }
+        .kza-lesson-title { font-weight:800; color:#0b1220; line-height:1.6; }
+        .kza-lesson-meta { color:#64748b; font-size:0.86rem; }
+        .kza-lesson-cta { margin-top:auto; color:#ea580c; font-weight:800; font-size:0.92rem; }
+        .kza-pl-sticky { position:sticky; top:4.5rem; z-index:40; background:#fff; border:1px solid #fed7aa; border-radius:0.75rem; padding:0.75rem 1rem; margin-bottom:1rem; box-shadow:0 10px 24px -18px rgba(15,23,42,0.45); }
+        .kza-pl-sticky .kza-pl-progress { margin:0 0 0.45rem; }
+        .kza-pl-feedback { color:#b91c1c; font-weight:700; min-height:1.4em; margin:0.7rem 0 0; }
+        .kza-presets { display:flex; flex-wrap:wrap; gap:0.55rem; margin:0 0 1rem; }
+        .kza-chip { border:1px solid #fdba74; background:#fff7ed; color:#9a3412; border-radius:9999px; padding:0.45rem 0.95rem; font-family:inherit; font-weight:700; font-size:0.88rem; cursor:pointer; }
+        .kza-chip:hover { background:#ffedd5; }
+        .kza-chip.kza-chip-active { background:#f97316; border-color:#f97316; color:#fff; }
+        .kza-plan-preview { background:#fff7ed; border:1px solid #fed7aa; border-radius:0.75rem; padding:0.85rem 1rem; color:#7c2d12; font-weight:700; line-height:1.8; margin-top:1rem; }
+        .kza-glossary-cats { display:flex; flex-wrap:wrap; gap:0.55rem; margin:0 0 1.25rem; }
+        .kza-term-cat { display:inline-block; background:#ffedd5; color:#9a3412; border-radius:9999px; padding:0.12rem 0.65rem; font-size:0.75rem; font-weight:800; margin-bottom:0.55rem; }
+        #search-toggle { display:none; }
+        html.kza-dark { color-scheme:dark; }
+        html.kza-dark .search-results { background:#111c30; border-color:#1e293b; }
+        html.kza-dark .bg-green-100 { background-color:#052e16; }
+        html.kza-dark .bg-yellow-100 { background-color:#422006; }
+        html.kza-dark .bg-slate-200 { background-color:#1e293b; }
+        html.kza-dark .text-green-700 { color:#86efac; }
+        html.kza-dark .text-yellow-700 { color:#fde68a; }
+        html.kza-dark .text-slate-500, html.kza-dark .text-slate-600 { color:#94a3b8; }
+        html.kza-dark .kza-continue-card { background:linear-gradient(135deg,#1c1508,#111c30); border-color:#7c2d12; }
+        html.kza-dark .kza-lesson-card { background:#111c30; border-color:#1e293b; }
+        html.kza-dark .kza-lesson-title { color:#f1f5f9; }
+        html.kza-dark .kza-lesson-meta { color:#94a3b8; }
+        html.kza-dark .kza-pl-sticky { background:#111c30; border-color:#7c2d12; }
+        html.kza-dark .kza-chip { background:#1c1508; color:#fdba74; border-color:#7c2d12; }
+        html.kza-dark .kza-chip.kza-chip-active { background:#f97316; color:#fff; }
+        html.kza-dark .kza-plan-preview { background:#1c1508; border-color:#7c2d12; color:#fed7aa; }
+        html.kza-dark .kza-term-cat { background:#431407; color:#fdba74; }
+        html.kza-dark .kza-best { background:#1c1508; border-color:#7c2d12; color:#fdba74; }
+        html.kza-dark .kza-done-badge { background:#052e16; color:#86efac; }
+        html.kza-dark .company-card { color:#e2e8f0; }
+        @media (max-width: 640px) {
+            #app { padding-top:1.5rem; padding-bottom:1.5rem; }
+            header nav { gap:0.5rem; }
+            header .kza-logo { height:40px !important; }
+            #search-toggle { display:inline-block; }
+            header .search-field { display:none; }
+            header.kza-search-open .search-field { display:block; }
+            header nav > div { gap:0.45rem; }
+            .kza-roadmap { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .kza-lessons-grid { grid-template-columns:1fr; }
+            .kza-pl-sticky { top:4.25rem; }
+            .kza-chat .kza-form { flex-wrap:nowrap; }
+            .kza-chat .kza-send { flex:none; }
+            .kza-hero-trust { font-size:0.84rem; }
+        }
         /* --- Print: downloadable summary + certificate fallback --- */
         @media print {
             header, footer { display:none !important; }
@@ -275,7 +342,7 @@
             .kza-print-sheet ul, .kza-print-sheet ol { margin:0; padding-inline-start:1.4rem; }
         }
     </style>
-<script>try{if(localStorage.getItem('kza-theme')==='dark')document.documentElement.classList.add('kza-dark');}catch(e){}</script>
+<script>try{if(localStorage.getItem('kza-theme')==='dark')document.documentElement.classList.add('kza-dark');var kzaLang=localStorage.getItem('kza-lang');if(kzaLang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
 </head>
 <body class="bg-brand-50 text-brand-600 min-h-screen flex flex-col">
 
@@ -294,14 +361,15 @@
             <div class="flex items-center gap-3 sm:gap-5 flex-1 justify-end min-w-0">
                 <div class="relative search-field w-full max-w-md" id="search-wrap">
                     <label for="global-search" class="sr-only">Search academy</label>
-                    <input id="global-search" type="search" autocomplete="off" placeholder="Search courses, topics, companies..." class="w-full min-w-0 border border-slate-200 rounded-lg py-2 px-3 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-300" aria-expanded="false" aria-controls="search-results">
+                    <input id="global-search" type="search" autocomplete="off" placeholder="ابحث عن محاضرة أو موضوع أو شركة..." class="w-full min-w-0 border border-slate-200 rounded-lg py-2 px-3 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-300" aria-expanded="false" aria-controls="search-results">
                     <div id="search-results" class="search-results bg-white rounded-xl border border-slate-200 z-[70]" hidden></div>
                 </div>
-                <a href="#/" class="hidden sm:block text-sm font-medium text-brand-600 hover:text-brand-800 transition-smooth" data-i18n="nav_home">Home</a>
+                <a href="#/" class="hidden sm:block text-sm font-medium text-brand-600 hover:text-brand-800 transition-smooth" data-i18n="nav_home">الرئيسية</a>
                 <a href="#/glossary" class="text-sm font-medium text-brand-600 hover:text-brand-800 transition-smooth" data-i18n="nav_glossary">قاموس المصطلحات</a>
                 <button id="theme-toggle" class="text-sm font-semibold text-brand-500 border border-brand-100 px-3 py-1.5 rounded-md hover:bg-brand-50 transition-smooth">ليلي</button>
+                <button id="search-toggle" type="button" aria-label="بحث" aria-expanded="false" class="text-sm font-semibold text-brand-500 border border-brand-100 px-3 py-1.5 rounded-md hover:bg-brand-50 transition-smooth">بحث</button>
                 <button id="lang-toggle" class="text-sm font-semibold text-brand-500 border border-brand-100 px-3 py-1.5 rounded-md hover:bg-brand-50 transition-smooth">
-                    العربية
+                    English
                 </button>
             </div>
         </nav>
@@ -701,7 +769,8 @@
         }
 
         // --- STATE & ROUTING ---
-        let currentLang = 'en';
+        let currentLang = 'ar';
+        try { if (localStorage.getItem('kza-lang') === 'en') currentLang = 'en'; } catch (e) {}
         let t = content[currentLang]; // translation object
 
         function render() {
@@ -787,13 +856,15 @@
                     </h1>
                     <p class="mt-4 text-base md:text-lg max-w-2xl mx-auto" style="color:#cbd5e1;">${t.hero_sub}</p>
                     <div class="kza-hero-actions" dir="rtl" lang="ar">
-                        <a href="#/placement" class="kza-hero-btn kza-hero-btn-main">مش عارف تبدأ منين؟ اختبر مستواك في دقيقتين</a>
-                        <a href="#/level/1" class="kza-hero-btn kza-hero-btn-alt">${t.hero_cta}</a>
+                        <a href="#/course/101" class="kza-hero-btn kza-hero-btn-main">ابدأ الدرس الأول</a>
+                        <a href="#/placement" class="kza-hero-btn kza-hero-btn-alt">اختبار تحديد المستوى</a>
                         <a href="#/plan" class="kza-hero-btn kza-hero-btn-alt">خطة مذاكرة أسبوعية</a>
                     </div>
+                    <div class="kza-hero-trust" dir="rtl" lang="ar"><span>٤ دروس عملية</span><span>فيديو + ملخص + اختبار</span><span>مجاني بالكامل</span></div>
                 </section>
 
-                ${placementCtaHtml()}
+                ${continueLearningHtml()}
+                ${level1LessonsHtml()}
                 ${certEligible() ? '<section class="py-12 border-t border-brand-100">' + certHtml() + '</section>' : ''}
                 ${transcriptSearchHtml()}
                 ${roadmapHtml()}
@@ -1298,6 +1369,48 @@
             return true;
         }
         // --- HOMEPAGE: roadmap, transcript search, glossary CTA ---
+
+        const LEVEL1_DURATIONS = { 101: 'ساعتين و47 دقيقة', 102: '21 دقيقة', 103: '44 دقيقة', 104: '11 دقيقة' };
+        function level1Lessons() { return [101, 102, 103, 104].map(id => courses.find(c => c.id === id)).filter(Boolean); }
+        function nextIncompleteLesson() { return level1Lessons().find(c => !isLessonComplete(c.id)) || null; }
+        function hasAnyProgress() {
+            const p = loadProgress();
+            return Object.keys(p.completed).length > 0 || Object.keys(p.quizBest).length > 0;
+        }
+        function continueLearningHtml() {
+            if (!hasAnyProgress()) return placementCtaHtml();
+            const next = nextIncompleteLesson();
+            const pr = levelProgress(1);
+            const title = next && LESSON_EXTRAS[next.id] ? LESSON_EXTRAS[next.id].arTitle : '';
+            return `<section class="py-12 border-t border-brand-100" dir="rtl" lang="ar">
+                <div class="kza-card kza-start-card kza-continue-card">
+                    <div style="flex:1;min-width:min(280px,100%)"><h2>تابع من حيث وقفت</h2>
+                    <p class="kza-sub" style="margin:0">${next ? 'الدرس الجاي: <strong>' + title + '</strong> · ' + LEVEL1_DURATIONS[next.id] : 'خلصت دروس المستوى الأول كلها — راجع أي درس أو اعمل شهادتك.'}</p>
+                    ${progressBarHtml(1)}</div>
+                    <div class="kza-start-actions">${next ? '<a href="#/course/' + next.id + '" class="kza-btn" style="text-decoration:none">أكمل الدرس</a>' : '<a href="#/level/1" class="kza-btn" style="text-decoration:none">راجع المستوى الأول</a>'}</div>
+                </div>
+            </section>`;
+        }
+        function level1LessonsHtml() {
+            const next = nextIncompleteLesson();
+            const any = hasAnyProgress();
+            const cards = level1Lessons().map((course, i) => {
+                const done = isLessonComplete(course.id);
+                const isNext = next && next.id === course.id;
+                const cta = done ? '✓ مكتمل — راجع الدرس' : (any && isNext ? 'أكمل الدرس ←' : 'ابدأ الدرس ←');
+                return `<a href="#/course/${course.id}" class="kza-lesson-card${isNext ? ' kza-lesson-next' : ''}">
+                    <span class="kza-lesson-num">${i + 1}</span>
+                    <span class="kza-lesson-title">${LESSON_EXTRAS[course.id] ? LESSON_EXTRAS[course.id].arTitle : course.title.ar}</span>
+                    <span class="kza-lesson-meta">الدرس ${i + 1} من 4 · ${LEVEL1_DURATIONS[course.id]} · فيديو + ملخص + اختبار</span>
+                    <span class="kza-lesson-cta">${cta}</span>
+                </a>`;
+            }).join('');
+            return `<section class="py-12 border-t border-brand-100" dir="rtl" lang="ar">
+                <h2 class="text-xl font-bold text-brand-500 mb-2">دروس المستوى الأول بالترتيب</h2>
+                <p class="text-brand-700 mb-6">امشِ عليهم واحد واحد: كل درس فيديو وملخص وفهرس بالتوقيتات واختبار وشات بيجاوب من الدرس.</p>
+                <div class="kza-lessons-grid">${cards}</div>
+            </section>`;
+        }
         function roadmapHtml() {
             const steps = levels.slice(0, 10).map(level => {
                 const isActive = level.id === 1, isAvailable = level.status === 'available';
@@ -1424,10 +1537,11 @@
                 <a href="#/" class="text-sm text-brand-700 hover:underline">← الرئيسية</a>
                 <h1 class="text-3xl md:text-4xl font-extrabold text-brand-500 tracking-tight mt-4">اختبار تحديد المستوى</h1>
                 <p class="text-brand-700 leading-relaxed mt-3 mb-6">12 سؤال سريع من دروس المستوى الأول. جاوب بصراحة من غير ما تدور، وفي الآخر هنقولك تبدأ من أي درس.</p>
-                <p class="kza-pl-progress" id="kza-pl-progress">جاوبت على 0 من ${PLACEMENT_QUESTIONS.length}</p>
+                <div class="kza-pl-sticky"><p class="kza-pl-progress" id="kza-pl-progress">جاوبت على 0 من ${PLACEMENT_QUESTIONS.length}</p><div class="kza-progress-track"><div class="kza-progress-fill" id="kza-pl-bar" style="width:0%"></div></div></div>
                 <section class="kza-card" id="kza-placement">
                     ${PLACEMENT_QUESTIONS.map((item, qi) => `<div class="kza-q" data-q="${qi}"><p class="kza-q-text">${qi + 1}. ${item.q}</p><div class="kza-opts">${item.options.map((o, oi) => `<button type="button" class="kza-pl-opt" data-q="${qi}" data-opt="${oi}">${o}</button>`).join('')}</div><p class="kza-explain" hidden></p></div>`).join('')}
-                    <button type="button" class="kza-btn" id="kza-pl-submit" disabled style="opacity:0.55">شوف نتيجتي وتوصيتي</button>
+                    <button type="button" class="kza-btn" id="kza-pl-submit" style="opacity:0.55">شوف نتيجتي وتوصيتي</button>
+                    <p class="kza-pl-feedback" id="kza-pl-feedback" aria-live="polite"></p>
                     <div id="kza-pl-result" aria-live="polite"></div>
                 </section>
             </div>`;
@@ -1525,6 +1639,26 @@
                 }).join('')}</div>` : '').join('') +
                 `<div class="kza-plan-actions"><button type="button" class="kza-btn kza-btn-ghost" id="kza-plan-reset">امسح الخطة وابدأ من جديد</button></div>`;
         }
+
+        function planPreviewHtml(inputs) {
+            const plan = buildStudyPlan(inputs);
+            const weeks = plan.sessions.length ? plan.sessions[plan.sessions.length - 1].week : 0;
+            const totalMin = plan.sessions.reduce((sum, sg) => sum + sg.minutes, 0);
+            const perSession = plan.sessions.length ? Math.round(totalMin / plan.sessions.length) : 0;
+            const finish = plan.sessions.length ? new Date(plan.sessions[plan.sessions.length - 1].date + 'T12:00:00').toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+            return 'معاينة خطتك: ' + plan.sessions.length + ' جلسات على ' + weeks + (weeks === 1 ? ' أسبوع' : ' أسابيع') + ' · حوالي ' + perSession + ' دقيقة في الجلسة · تخلص المستوى الأول حوالين ' + finish + '.';
+        }
+        function updatePlanPreview() {
+            const box = document.getElementById('kza-plan-preview');
+            const hoursEl = document.getElementById('kza-plan-hours');
+            const daysEl = document.getElementById('kza-plan-days');
+            const startEl = document.getElementById('kza-plan-start');
+            if (!box || !hoursEl || !daysEl) return;
+            box.textContent = planPreviewHtml({ hours: hoursEl.value, days: daysEl.value, startDate: startEl ? startEl.value : '' });
+            document.querySelectorAll('.kza-preset').forEach(chip => {
+                chip.classList.toggle('kza-chip-active', chip.dataset.hours === hoursEl.value && chip.dataset.days === daysEl.value);
+            });
+        }
         function renderPlanPage() {
             const saved = kzaStoreGet(KZA_PLAN_KEY);
             const today = new Date().toISOString().slice(0, 10);
@@ -1535,6 +1669,11 @@
                 <h1 class="text-3xl md:text-4xl font-extrabold text-brand-500 tracking-tight mt-4">خطة مذاكرة أسبوعية</h1>
                 <p class="text-brand-700 leading-relaxed mt-3 mb-6">المستوى الأول حوالي 4 ساعات فيديو + ملخصات واختبارات. قولنا وقتك وهنقسمه جلسات على أسابيع، وعلّم على كل جلسة تخلصها.</p>
                 <section class="kza-card">
+                    <div class="kza-presets" role="group" aria-label="خطط جاهزة">
+                        <button type="button" class="kza-chip kza-preset" data-hours="1" data-days="2">ساعة / يومين</button>
+                        <button type="button" class="kza-chip kza-preset" data-hours="2" data-days="3">ساعتين / 3 أيام</button>
+                        <button type="button" class="kza-chip kza-preset" data-hours="5" data-days="5">5 ساعات / 5 أيام</button>
+                    </div>
                     <form class="kza-plan-form" id="kza-plan-form">
                         <div class="kza-field"><label for="kza-plan-hours">ساعات المذاكرة أسبوعيًا</label>
                             <select id="kza-plan-hours">${[1, 2, 3, 5].map(h => opt(h, hours, h === 1 ? 'ساعة واحدة' : h + ' ساعات')).join('')}</select></div>
@@ -1544,11 +1683,21 @@
                             <input type="date" id="kza-plan-start" value="${escHtml(startDate)}"></div>
                         <button type="submit" class="kza-btn">${saved ? 'حدّث خطتي' : 'اعمل خطتي'}</button>
                     </form>
+                    <p class="kza-plan-preview" id="kza-plan-preview" aria-live="polite">${planPreviewHtml({ hours: hours, days: days, startDate: startDate })}</p>
                     <div id="kza-plan-body">${planHtml(saved)}</div>
                 </section>
             </div>`;
         }
         document.addEventListener('click', event => {
+            const preset = event.target.closest('.kza-preset');
+            if (preset) {
+                const hoursEl = document.getElementById('kza-plan-hours');
+                const daysEl = document.getElementById('kza-plan-days');
+                if (hoursEl) hoursEl.value = preset.dataset.hours;
+                if (daysEl) daysEl.value = preset.dataset.days;
+                updatePlanPreview();
+                return;
+            }
             const plOpt = event.target.closest('.kza-pl-opt');
             if (plOpt && window.__kzaPlacement && !window.__kzaPlacement.done) {
                 const qi = parseInt(plOpt.dataset.q, 10), oi = parseInt(plOpt.dataset.opt, 10);
@@ -1558,14 +1707,26 @@
                 const answered = Object.keys(window.__kzaPlacement.answers).length;
                 const prog = document.getElementById('kza-pl-progress');
                 if (prog) prog.textContent = 'جاوبت على ' + answered + ' من ' + PLACEMENT_QUESTIONS.length;
+                const bar = document.getElementById('kza-pl-bar');
+                if (bar) bar.style.width = Math.round(answered / PLACEMENT_QUESTIONS.length * 100) + '%';
+                const feedback = document.getElementById('kza-pl-feedback');
+                if (feedback && answered === PLACEMENT_QUESTIONS.length) feedback.textContent = '';
                 const submit = document.getElementById('kza-pl-submit');
-                if (submit && answered === PLACEMENT_QUESTIONS.length) { submit.disabled = false; submit.style.opacity = '1'; }
+                if (submit && answered === PLACEMENT_QUESTIONS.length) { submit.style.opacity = '1'; }
                 return;
             }
             if (event.target.closest('#kza-pl-retake')) { renderPlacementPage(); window.scrollTo(0, 0); return; }
             if (event.target.closest('#kza-pl-submit') && window.__kzaPlacement && !window.__kzaPlacement.done) {
                 const answers = window.__kzaPlacement.answers;
-                if (Object.keys(answers).length < PLACEMENT_QUESTIONS.length) return;
+                if (Object.keys(answers).length < PLACEMENT_QUESTIONS.length) {
+                    const remaining = PLACEMENT_QUESTIONS.length - Object.keys(answers).length;
+                    const feedback = document.getElementById('kza-pl-feedback');
+                    if (feedback) feedback.textContent = 'لسه فاضل ' + remaining + ' سؤال — جاوب عليهم كلهم عشان تشوف نتيجتك.';
+                    const firstMissing = PLACEMENT_QUESTIONS.findIndex((_, qi) => answers[qi] === undefined);
+                    const qBox = document.querySelector('#kza-placement .kza-q[data-q="' + firstMissing + '"]');
+                    if (qBox) qBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
                 window.__kzaPlacement.done = true;
                 let score = 0;
                 PLACEMENT_QUESTIONS.forEach((item, qi) => {
@@ -1611,6 +1772,7 @@
             if (body) body.innerHTML = planHtml(plan);
         });
         document.addEventListener('change', event => {
+            if (['kza-plan-hours', 'kza-plan-days', 'kza-plan-start'].includes(event.target.id)) updatePlanPreview();
             const box = event.target.closest ? event.target.closest('.kza-session-check') : null;
             if (!box) return;
             const plan = kzaStoreGet(KZA_PLAN_KEY);
@@ -1656,11 +1818,20 @@
             { en: 'Ad Set', ar: 'مجموعة الإعلانات', def: 'المستوى اللي في النص بين الكامبين والإعلان، وبيتحدد فيه الجمهور والميزانية أو الجدولة حسب الهيكل.', ex: 'أد سيت لجمهور القاهرة وآخر لجمهور الإسكندرية.' },
             { en: 'Landing Page', ar: 'صفحة الهبوط', def: 'الصفحة اللي العميل بينزل عليها بعد الكليك، ومهمتها تحوله لعميل: عرض واضح وزر شراء سهل وثقة.', ex: 'صفحة منتج فيها السعر والصور وزر اطلب الآن.' }
         ];
-        function glossaryTermsHtml(filter) {
+        const GLOSSARY_CATS = ['الكل', 'مقاييس', 'استهداف', 'تحليل', 'عام'];
+        function glossaryCategory(term) {
+            const en = term.en;
+            if (/^(CTR|CPC|CPM|CPA|ROAS|ROI|CVR|Frequency|Reach|Impressions|AOV|LTV)/.test(en)) return 'مقاييس';
+            if (/^(Custom Audience|Lookalike|Retargeting|Persona|Pixel|CAPI|Catalog)/.test(en)) return 'استهداف';
+            if (/^(Break-even|Testing|Scaling|Attribution)/.test(en)) return 'تحليل';
+            return 'عام';
+        }
+        function glossaryTermsHtml(filter, cat) {
             const q = String(filter || '').trim().toLowerCase();
-            const list = GLOSSARY.filter(term => !q || (term.en + ' ' + term.ar + ' ' + term.def).toLowerCase().includes(q));
-            if (!list.length) return '<p class="text-brand-700" dir="rtl" lang="ar">مفيش مصطلح مطابق لبحثك — جرّب كلمة تانية.</p>';
-            return list.map(term => `<article class="kza-term" dir="rtl" lang="ar"><h3 dir="ltr" style="text-align:right">${term.en}</h3><p class="kza-term-ar">${term.ar}</p><p>${term.def}</p><p class="kza-term-ex">مثال: ${term.ex}</p></article>`).join('');
+            const activeCat = cat || window.__kzaGlossaryCat || 'الكل';
+            const list = GLOSSARY.filter(term => (activeCat === 'الكل' || glossaryCategory(term) === activeCat) && (!q || (term.en + ' ' + term.ar + ' ' + term.def).toLowerCase().includes(q)));
+            if (!list.length) return '<p class="text-brand-700" dir="rtl" lang="ar">مفيش مصطلح مطابق لبحثك — جرّب كلمة تانية أو تصنيف تاني.</p>';
+            return list.map(term => `<article class="kza-term" dir="rtl" lang="ar"><span class="kza-term-cat">${glossaryCategory(term)}</span><h3 dir="ltr" style="text-align:right">${term.en}</h3><p class="kza-term-ar">${term.ar}</p><p>${term.def}</p><p class="kza-term-ex">مثال: ${term.ex}</p></article>`).join('');
         }
         function renderGlossaryPage() {
             document.getElementById('app').innerHTML = `<div dir="rtl" lang="ar">
@@ -1668,6 +1839,7 @@
                 <h1 class="text-3xl md:text-4xl font-extrabold text-brand-500 tracking-tight mt-4">قاموس المصطلحات</h1>
                 <p class="text-brand-700 leading-relaxed mt-3 mb-6">أهم مصطلحات الميديا باينج بالعربي البسيط، مع مثال صغير لكل مصطلح. ابحث بالإنجليزي أو العربي.</p>
                 <div class="kza-search-box mb-6"><input type="search" id="kza-glossary-search" placeholder="ابحث عن مصطلح... مثال: ROAS أو جمهور" autocomplete="off"></div>
+                <div class="kza-glossary-cats" role="group" aria-label="تصنيفات المصطلحات">${GLOSSARY_CATS.map(cat => `<button type="button" class="kza-chip kza-glossary-cat${(window.__kzaGlossaryCat || 'الكل') === cat ? ' kza-chip-active' : ''}" data-cat="${cat}">${cat}</button>`).join('')}</div>
                 <div class="kza-glossary-grid" id="kza-glossary-grid">${glossaryTermsHtml('')}</div>
             </div>`;
         }
@@ -1734,14 +1906,14 @@
             const level = levels.find(l => l.id === course.levelId);
 
             const html = `
-                <div class="mb-8">
+                <div class="mb-4">
                     <a href="#/level/${level.id}" class="text-sm text-brand-700 hover:text-brand-500 mb-4 inline-block">← ${level.title[currentLang]}</a>
                     <span class="block text-sm font-medium text-brand-800 mb-1">${t.level_label} ${level.id}</span>
                     ${LESSON_EXTRAS[course.id] ? `
                     <div dir="rtl" lang="ar">
                         <h1 class="text-3xl md:text-4xl font-extrabold text-brand-500 tracking-tight">${LESSON_EXTRAS[course.id].arTitle}</h1>
                         <p class="text-sm text-brand-700 mt-1" dir="ltr" style="text-align:right">${course.title.en}</p>
-                        <p class="text-brand-700 leading-relaxed mt-3">${LESSON_EXTRAS[course.id].arDesc}</p>
+                        <p class="text-brand-700 leading-relaxed mt-2 line-clamp-2">${LESSON_EXTRAS[course.id].arDesc}</p>
                     </div>` : `
                     <h1 class="text-3xl md:text-4xl font-extrabold text-brand-500 tracking-tight">
                         ${course.title[currentLang]}
@@ -1752,9 +1924,8 @@
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <!-- Main Content -->
                     <div class="lg:col-span-2 space-y-8">
-                        ${LESSON_EXTRAS[course.id] ? extrasOutcomesHtml(LESSON_EXTRAS[course.id]) : ''}
                         ${course.videos && course.videos.length ? `
-                        <section class="bg-white p-6 rounded-xl border border-brand-100">
+                        <section class="bg-white p-4 rounded-xl border border-brand-100 kza-video-card">
                             <h2 class="text-lg font-bold text-brand-500 mb-4">${t.watch_lesson}</h2>
                             <div class="space-y-6">
                                 ${course.videos.map((video, i) => `
@@ -1769,6 +1940,7 @@
                                 </div>`).join('')}
                             </div>
                         </section>` : ''}
+                        ${LESSON_EXTRAS[course.id] ? extrasOutcomesHtml(LESSON_EXTRAS[course.id]) : ''}
                         ${LESSON_EXTRAS[course.id] ? extrasChaptersHtml(LESSON_EXTRAS[course.id], course) : ''}
                         ${LESSON_EXTRAS[course.id] ? chatHtml(course) : ''}
                         ${LESSON_EXTRAS[course.id] ? extrasSummaryHtml(LESSON_EXTRAS[course.id]) + extrasQuizHtml(LESSON_EXTRAS[course.id], course.id) : ''}
@@ -2014,6 +2186,7 @@
         });
         let kzaNotesTimer = null;
         document.addEventListener('input', event => {
+            if (['kza-plan-hours', 'kza-plan-days', 'kza-plan-start'].includes(event.target.id)) updatePlanPreview();
             if (event.target.id === 'kza-glossary-search') {
                 const grid = document.getElementById('kza-glossary-grid');
                 if (grid) grid.innerHTML = glossaryTermsHtml(event.target.value);
@@ -2103,11 +2276,31 @@
         });
         document.getElementById('global-search').addEventListener('focus', updateSearchResults);
 
+        document.addEventListener('click', event => {
+            const catBtn = event.target.closest ? event.target.closest('.kza-glossary-cat') : null;
+            if (catBtn) {
+                window.__kzaGlossaryCat = catBtn.dataset.cat;
+                document.querySelectorAll('.kza-glossary-cat').forEach(b => b.classList.toggle('kza-chip-active', b === catBtn));
+                const grid = document.getElementById('kza-glossary-grid');
+                const search = document.getElementById('kza-glossary-search');
+                if (grid) grid.innerHTML = glossaryTermsHtml(search ? search.value : '');
+                return;
+            }
+            const searchToggle = event.target.closest ? event.target.closest('#search-toggle') : null;
+            if (searchToggle) {
+                const header = document.querySelector('header');
+                const open = header.classList.toggle('kza-search-open');
+                searchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) document.getElementById('global-search').focus();
+            }
+        });
+
         // --- EVENT LISTENERS ---
         window.addEventListener('hashchange', render);
         const languageButton = document.getElementById('lang-toggle');
         if (languageButton) languageButton.addEventListener('click', () => {
             currentLang = currentLang === 'en' ? 'ar' : 'en';
+            try { localStorage.setItem('kza-lang', currentLang); } catch (e) {}
             render();
         });
 
