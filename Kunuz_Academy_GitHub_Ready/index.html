@@ -1825,7 +1825,10 @@
             `;
             document.getElementById('app').innerHTML = html;
             window.__kzaQuiz = { answered: {}, correct: 0 };
-            if (LESSON_EXTRAS[courseId]) initKunuzChat(courseId);
+            // initKunuzChat is defined in the following <script> block; on a
+            // direct initial load of a course URL it does not exist yet, and
+            // that block binds the chat itself once parsed (see its end).
+            if (LESSON_EXTRAS[courseId] && typeof initKunuzChat === 'function') initKunuzChat(courseId);
             const courseParams = new URLSearchParams((window.location.hash.split('?')[1] || ''));
             const tParam = parseInt(courseParams.get('t'), 10);
             if (Number.isFinite(tParam)) {
@@ -2292,6 +2295,13 @@
       }
     });
   }
+
+  // Direct initial load on a course URL: the main script rendered the page
+  // before this block defined initKunuzChat, so bind the chat now.
+  (function () {
+    var match = (window.location.hash || '').match(/^#\/course\/(\d+)/);
+    if (match && document.getElementById('kza-form')) initKunuzChat(parseInt(match[1], 10));
+  })();
 </script>
 </body>
 </html>
