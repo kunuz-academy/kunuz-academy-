@@ -702,6 +702,25 @@ async function handleChat(request, env, ctx, origin) {
     return json({ error: 'Invalid JSON body' }, 400, origin);
   }
 
+
+  // v2 generic lesson context (new curriculum lessons send their own summary)
+  if (typeof body.context === 'string' && body.context.trim()) {
+    const question = typeof body.question === 'string' ? body.question.trim() : '';
+    if (!question) return json({ error: 'اكتب سؤالك الأول.' }, 400, origin);
+    if (question.length > MAX_QUESTION_CHARS) return json({ error: 'السؤال طويل أوي.' }, 400, origin);
+    const history = Array.isArray(body.history) ? body.history.slice(-MAX_HISTORY_TURNS) : [];
+    const contents = history.filter(t=>t&&(t.role==='user'||t.role==='model')&&typeof t.text==='string')
+      .map(t=>({role:t.role,parts:[{text:t.text.slice(0,2000)}]}));
+    contents.push({role:'user',parts:[{text:'## محتوى الدرس\n'+body.context.slice(0,12000)+'\n\n## سؤال الطالب\n'+question}]});
+    const reqBody={systemInstruction:{parts:[{text:'أنت مساعد تعليمي في كنوز أكاديمي. أجب فقط من محتوى الدرس المرفق، بفصحى مهنية مبسطة مع المصطلحات الإنجليزية القياسية. لا تخترع أرقامًا أو وعودًا. إن لم يغط الدرس السؤال قل ذلك بوضوح واقترح أقرب نقطة مرتبطة. اختم بسؤال متابعة قصير واحد.'}]},contents,generationConfig:{temperature:0.4,maxOutputTokens:900}};
+    let lastErr;
+    for (const model of MODELS) {
+      try { const answer=await callGemini(env,model,reqBody); return json({answer,followups:[]},200,origin); }
+      catch(e){ lastErr=e; }
+    }
+    return json({error:'حصلت مشكلة مؤقتة، حاول تاني.'},502,origin);
+  }
+
   const courseId = Number(body.courseId);
   const course = COURSES[courseId];
   if (!course) {
