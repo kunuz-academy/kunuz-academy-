@@ -712,7 +712,7 @@ async function handleChat(request, env, ctx, origin) {
     const contents = history.filter(t=>t&&(t.role==='user'||t.role==='model')&&typeof t.text==='string')
       .map(t=>({role:t.role,parts:[{text:t.text.slice(0,2000)}]}));
     contents.push({role:'user',parts:[{text:'## محتوى الدرس\n'+body.context.slice(0,12000)+'\n\n## سؤال الطالب\n'+question}]});
-    const reqBody={systemInstruction:{parts:[{text:'أنت مساعد تعليمي في كنوز أكاديمي. أجب فقط من محتوى الدرس المرفق، بفصحى مهنية مبسطة مع المصطلحات الإنجليزية القياسية. لا تخترع أرقامًا أو وعودًا. إن لم يغط الدرس السؤال قل ذلك بوضوح واقترح أقرب نقطة مرتبطة. اختم بسؤال متابعة قصير واحد.'}]},contents,generationConfig:{temperature:0.4,maxOutputTokens:900}};
+    const reqBody={systemInstruction:{parts:[{text:'أنت مساعد تعليمي في كنوز أكاديمي. أجب فقط من محتوى الدرس المرفق، بفصحى مهنية مبسطة مع المصطلحات الإنجليزية القياسية. لا تخترع أرقامًا أو وعودًا. إن لم يغط الدرس السؤال قل ذلك بوضوح واقترح أقرب نقطة مرتبطة. اختم بسؤال متابعة قصير واحد.'}]},contents,generationConfig:{temperature:0.4,maxOutputTokens:2500}};
     let lastErr;
     for (const model of MODELS) {
       try { const answer=await callGemini(env,model,reqBody); return json({answer,followups:[]},200,origin); }
