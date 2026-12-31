@@ -711,8 +711,8 @@ async function handleChat(request, env, ctx, origin) {
     const history = Array.isArray(body.history) ? body.history.slice(-MAX_HISTORY_TURNS) : [];
     const contents = history.filter(t=>t&&(t.role==='user'||t.role==='model')&&typeof t.text==='string')
       .map(t=>({role:t.role,parts:[{text:t.text.slice(0,2000)}]}));
-    contents.push({role:'user',parts:[{text:'## محتوى الدرس\n'+body.context.slice(0,12000)+'\n\n## سؤال الطالب\n'+question}]});
-    const reqBody={systemInstruction:{parts:[{text:'أنت مساعد تعليمي في كنوز أكاديمي. أجب فقط من محتوى الدرس المرفق، بفصحى مهنية مبسطة مع المصطلحات الإنجليزية القياسية. لا تخترع أرقامًا أو وعودًا. إن لم يغط الدرس السؤال قل ذلك بوضوح واقترح أقرب نقطة مرتبطة. اختم بسؤال متابعة قصير واحد.'}]},contents,generationConfig:{temperature:0.4,maxOutputTokens:2500}};
+    contents.push({role:'user',parts:[{text:'## محتوى الدرس\n'+body.context.slice(0,30000)+'\n\n## سؤال الطالب\n'+question}]});
+    const reqBody={systemInstruction:{parts:[{text:'أنت مساعد تعليمي ذكي في كنوز أكاديمي، تتحدث بأدب ولطف وحوار طبيعي متصل: رحّب بالطالب، تذكّر سياق المحادثة، اسأل عن مستواه وهدفه عند الحاجة، شجّعه دون مبالغة أو وعود، واشكره على أسئلته.  تعرف كل دروس المستوى الأول المرفقة وتربط بينها. أجب من محتواها بفصحى مهنية مبسطة مع المصطلحات الإنجليزية القياسية، ولا تخترع أرقامًا أو وعودًا. عندما يناسب سؤال الطالب درسًا معينًا أو يحتاج تعمقًا، وجّهه إليه برابط بصيغة [#/lesson/1-3] مع اسم الدرس. إن كان خارج الدروس قل ذلك واقترح أقرب درس. اختم بسؤال متابعة قصير واحد.'}]},contents,generationConfig:{temperature:0.4,maxOutputTokens:2500}};
     let lastErr;
     for (const model of MODELS) {
       try { const answer=await callGemini(env,model,reqBody); return json({answer,followups:[]},200,origin); }
